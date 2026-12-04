@@ -395,13 +395,6 @@ The following are already known to not be allowed:
 
 </details>
 
-### Peer Resources
-
-Some participants created resources for others to enjoy:
-
-* [`okay-dylan`](https://hub.crunchdao.com/users/10732) created a learning guide based on his model, which includes questions to help you learn: [https://realtimebreak.netlify.app/](https://realtimebreak.netlify.app/)
-* (did you made something too? tell us on [Discord](structural-break-real-time.md#overview) and we will add it here!)
-
 [^1]: Sept. 30 will be the last quota refresh.
 
 [^2]: Also known as Y train/test.
