@@ -77,16 +77,16 @@ You can join any Part on its own, without entering the previous ones. Models bui
 
 ## Timeline
 
-Each Part has its own dates, and some of them overlap. The competition runs from December 15, 2026 to July 15, 2027.
+Each Part has its own dates, and some of them overlap. The competition runs from December 21, 2026 to July 15, 2027.
 
 | Part   | Start             | End           | Duration   |
 | ------ | ----------------- | ------------- | ---------- |
-| Part 1 | December 15, 2026 | March 1, 2027 | 2.5 months |
+| Part 1 | December 21, 2026 | March 1, 2027 | 2.5 months |
 | Part 2 | March 1, 2027     | May 1, 2027   | 2 months   |
 | Part 3 | April 1, 2027     | June 1, 2027  | 2 months   |
 | Part 4 | April 13, 2027    | July 15, 2027 | 3 months   |
 
-<figure><img src="../../../.gitbook/assets/image (170).png" alt="The four Parts of the competition on a calendar, from December 2026 to July 2027, each followed by late submissions until July 15, 2027"><figcaption><p>The four Parts of the competition. After its submission deadline, each Part stays open for late submissions until the competition ends.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/timeline.png" alt="The four Parts of the competition on a calendar, from December 2026 to July 2027, each followed by late submissions until July 15, 2027"><figcaption><p>The four Parts of the competition. After its submission deadline, each Part stays open for late submissions until the competition ends.</p></figcaption></figure>
 
 After the submission deadline of a Part, you can keep submitting to it until the end of the competition, on July 15, 2027: **late submissions**. They let you keep improving your model and compare it with the others, for example while you work on the next Parts, but **no prize is awarded** for them.
 
@@ -158,4 +158,4 @@ When in doubt about a dataset or a model, ask on the [forum](https://forum.crunc
 
 [^1]: Turning down a gene is called a _perturbation_. Some cells receive a non-targeting guide instead: nothing is turned down, and they serve as controls.
 
-[^2]: fatty acids (FFA
+[^2]: _Free fatty acids_. Adding them to the culture overloads the cells with fat, like the liver cells of a person with MASLD.

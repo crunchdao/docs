@@ -39,13 +39,13 @@ Each leaderboard is ranked on one combined score.
 
 ## Timeline
 
-* **Start**: December 15, 2026, 10:00 UTC
+* **Start**: December 21, 2026, 16:00 UTC
 * **Leaderboard refresh**: every week, TBD
 * **Submission deadline**: March 1, 2027, 16:00 UTC
 * **Selection deadline**: TBD
 * **Final evaluation on the test cells**: TBD
 
-<figure><img src="../../../.gitbook/assets/image (173).png" alt="Part 1 on a calendar: start on December 15, 2026, submission deadline on March 1, 2027, final evaluation after it, late submissions until July 15, 2027"><figcaption><p>The dates of Part 1. After the submission deadline, Part 1 stays open for late submissions until the competition ends.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/timeline-part-1.png" alt="Part 1 on a calendar: start on December 21, 2026, submission deadline on March 1, 2027, final evaluation after it, late submissions until July 15, 2027"><figcaption><p>The dates of Part 1. After the submission deadline, Part 1 stays open for late submissions until the competition ends.</p></figcaption></figure>
 
 After the submission deadline of Part 1, you can keep submitting until the end of the competition, on July 15, 2027: **late submissions**. They let you keep improving your model and compare it with the others, for example while you work on the next Parts, but **no prize is awarded** for them.
 
