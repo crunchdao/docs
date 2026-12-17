@@ -9,7 +9,7 @@ coverY: 0
 
 # Metabolic Liver Disease ML Competition
 
-Organized by the [Eric and Wendy Schmidt Center](https://www.ericandwendyschmidtcenter.org/ml-competitions/metabolic-liver-disease-machine-learning-competition), the Novo Nordisk Foundation Center for Genomic Mechanisms of Disease, the Broad Diabetes Initiative, and Massachusetts General Hospital. Hosted by CrunchDAO.
+Organized by the [Eric and Wendy Schmidt Center](https://www.ericandwendyschmidtcenter.org/ml-competitions/metabolic-liver-disease-machine-learning-competition) (EWSC), the Novo Nordisk Foundation Center for Genomic Mechanisms of Disease, the Broad Diabetes Initiative, and Massachusetts General Hospital. Hosted by CrunchDAO.
 
 Metabolic liver disease starts when liver cells store too much fat. Over time, the fat damages the cells and can scar the liver, and treatment options are still limited. Researchers still know little about which genes protect liver cells from this damage, and these genes could lead to new drug targets. To find them, scientists at the Broad Institute of MIT and Harvard grew human liver cells in the lab and photographed every cell under a microscope: in normal conditions, with extra fat, with low oxygen, or both. In some of these experiments, they also turned down one gene in each cell, to see what changes.
 
@@ -109,8 +109,8 @@ A well is named after its position: `r06c09` is the well in row 6, column 9. The
 * Every Part has **its own leaderboards**, and prizes are awarded on each of them separately. Each Part page describes its leaderboards and how they are ranked.
 * The **public leaderboard** is computed on a validation set and refreshed every week.
 * The **private leaderboard** is computed once, on a separate test set, after the end of the Part. It decides the final ranking.
-* Only scores better than the baseline are eligible for prizes.
-* Every submission must include a **method description**. The EWSC at Broad reviews them. If yours does not really describe your method (placeholder text, for example), you are notified and have one week to fix it; otherwise, your submission may be disqualified.
+* Only scores better than the baseline are eligible for prizes. Each Part page says what its baseline is.
+* Every submission must include a **method description**. The EWSC at Broad reviews them. If yours does not really describe your method (placeholder text, for example), you are notified and have one week to submit again with a better one; otherwise, your submission may be disqualified.
 
 ## Prizes
 
@@ -140,7 +140,7 @@ Each Part page describes its leaderboards.
 
 You may use external resources, such as other imaging datasets, gene ontologies, or pretrained models and embeddings, if they are publicly available, you have the right to use them, and you cite each of them with its source in your method description. A submission that uses a dataset or a model without citing it is not eligible for a prize.
 
-Open-source code must meet the license conditions of the competition rules (section 5.3).
+Open-source code must meet the license conditions of the [competition rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules) (section 5.3).
 
 When in doubt about a dataset or a model, ask on the [forum](https://forum.crunchdao.com/) or [Discord](https://discord.crunchdao.com/) before using it.
 

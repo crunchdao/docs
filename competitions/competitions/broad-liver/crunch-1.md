@@ -57,7 +57,7 @@ Software finds every cell and its nucleus in the well images: [this is called ](
 
 * the channels and the brightfield image, as raw intensity counts[^5], padded with zeros past the edge of the well image;
 * the **cell mask**: the pixels of this cell, without its neighbors;
-* the **nucleus mask**: the pixels of its nucleus.
+* the **nucleus mask**: the pixels of the cell that belong to a nucleus.
 
 Some cells are left out of the data:
 
@@ -83,7 +83,7 @@ A cell belongs to the region its center falls in, so the crop of a training cell
 
 The data comes in three sizes. The directories and files are the same in all of them: only the number of wells files and cells changes.
 
-<table><thead><tr><th width="140.09423828125">Size</th><th>Colab Small</th><th>Colab Large (default)</th><th>Local Large</th></tr></thead><tbody><tr><td>Wells files</td><td>1: 6 wells, one per condition</td><td>18: all 108 wells</td><td>18: all 108 wells</td></tr><tr><td>Training cells</td><td>33,102</td><td>587,702</td><td>587,702</td></tr><tr><td>Cells to infer</td><td>The validation cells of these 6 wells: 2,656</td><td>All the validation cells: 78,504</td><td>All the validation <strong>and test</strong> cells: 153,126</td></tr><tr><td>Download</td><td>~6 GB</td><td>~110 GB</td><td>~110 GB</td></tr><tr><td>Use it to</td><td>Get started in a notebook</td><td>Develop a code submission</td><td>Submit predictions computed on your own machine</td></tr></tbody></table>
+<table><thead><tr><th width="140">Size</th><th>Colab Small</th><th>Colab Large</th><th>Local Large</th></tr></thead><tbody><tr><td>Name in the commands</td><td><code>small</code></td><td><code>default</code></td><td><code>large</code></td></tr><tr><td>Wells files</td><td>1: 6 wells, one per condition</td><td>18: all 108 wells</td><td>18: all 108 wells</td></tr><tr><td>Training cells</td><td>33,102</td><td>587,702</td><td>587,702</td></tr><tr><td>Cells to infer</td><td>The validation cells of these 6 wells: 2,656</td><td>All the validation cells: 78,504</td><td>All the validation <strong>and test</strong> cells: 153,126</td></tr><tr><td>Download</td><td>~6 GB</td><td>~110 GB</td><td>~110 GB</td></tr><tr><td>Use it to</td><td>Get started in a notebook</td><td>Develop a code submission</td><td>Submit predictions computed on your own machine</td></tr></tbody></table>
 
 ### Files
 
@@ -104,22 +104,15 @@ data/
 └── intensity_limits.json    # the fixed intensity limits of the embedding metric
 ```
 
-The images are not cut into crops in advance: crops overlap, so whole wells take much less space. Each wells file is a [BigTIFF](https://en.wikipedia.org/wiki/TIFF#BigTIFF) holding three images per well:
-
-<table><thead><tr><th width="121.5849609375">Image</th><th width="160.4149169921875">Type</th><th>Content</th></tr></thead><tbody><tr><td><code>image</code></td><td>uint16 [H, W, 5]</td><td>Hoechst, Phalloidin/WGA, brightfield, BODIPY, MitoTracker</td></tr><tr><td><code>labels</code></td><td>[H, W, 2]</td><td>the number of the cell at each pixel, then the number of its nucleus (0 for none)</td></tr><tr><td><code>visible</code></td><td>uint8 [H, W]</td><td>1 where BODIPY and MitoTracker are released</td></tr></tbody></table>
-
-* BODIPY and MitoTracker are 0 outside the training regions, and every pixel far from all the cells is 0.
-* In `cells.csv`, `file` is the wells file of the cell, `y` and `x` the position of its center in the well image, in pixels, and `label` its number in `labels`.
-
-Rows of the `.npy` files in `embeddings/` follow the order of `cells.csv`. Open them with `numpy.load(path, mmap_mode="r")` to read them without loading them in memory.
+The images are not cut into crops in advance: crops overlap, so whole wells take much less space.
 
 {% hint style="info" %}
-You rarely need these files directly. `crunch_tools.load_data()` returns the same datasets that your `train()` and `infer()` functions receive (see [Interface](crunch-1.md#interface)).
+You rarely need these files directly. `crunch_tools.load_data()` returns the same datasets that your `train()` and `infer()` functions receive (see [Interface](crunch-1.md#interface)). To read them yourself, see [Advanced](crunch-1.md#reading-the-data-yourself).
 {% endhint %}
 
 ### Precomputed embeddings
 
-For every cell, we release the [DINOv2](https://github.com/facebookresearch/dinov2) embeddings computed by the scoring code: of the four fluorescent channels for the training cells, and of Hoechst and Phalloidin/WGA for the cells to predict. We also release the [handcrafted features](crunch-1.md#handcrafted-features) of the training cells (`train/features.parquet`). The quickstarter contains the DINOv2 code of the scorer, so you can embed your own predicted crops exactly like the scorer does, and the code that measures the handcrafted features.
+For every cell, we release the [DINOv2](https://github.com/facebookresearch/dinov2) embeddings computed by the scoring code: of the four fluorescent channels for the training cells, and of Hoechst and Phalloidin/WGA for the cells to predict. We also release the [handcrafted features](crunch-1.md#handcrafted-features) of the training cells (`train/features.parquet`). You can compute both on your own predicted crops, exactly like the scorer, with the [competition's package](crunch-1.md#python-package).
 
 ## Scoring
 
@@ -127,11 +120,11 @@ For every cell, we release the [DINOv2](https://github.com/facebookresearch/dino
 
 <figure><img src="../../../.gitbook/assets/image (176).png" alt="A predicted crop, the cell mask, and the crop that is saved and scored: only the pixels inside the cell"><figcaption><p>What happens to a predicted crop: only the pixels inside the cell mask are saved and scored. Here, a real crop stands in for a prediction.</p></figcaption></figure>
 
-Every score is computed for each cell and each predicted channel, then averaged over the cells and over the two channels. _Higher is better._
+Every score is computed for each cell and each predicted channel, then averaged over the cells and over the two channels. _Higher is better._ The code of every metric is [public](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/scoring.py).
 
 ### Pixel leaderboard
 
-Three measures compare your predicted pixels with the real ones, inside the cell, with intensities divided by 65,535: the [mean absolute error](https://en.wikipedia.org/wiki/Mean_absolute_error) (MAE), the [root mean squared error](https://en.wikipedia.org/wiki/Root_mean_square_deviation) (RMSE) and the [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) (cos). Each becomes a part score from -1 to 1: **1 for an exact prediction**, and **0 for a trivial one**, a cell filled with a single value:
+Three measures compare your predicted pixels with the real ones, inside the cell, with intensities divided by 65,535: the [mean absolute error](https://en.wikipedia.org/wiki/Mean_absolute_error) (MAE), the [root mean squared error](https://en.wikipedia.org/wiki/Root_mean_square_deviation) (RMSE) and the [cosine similarity](https://en.wikipedia.org/wiki/Cosine_similarity) (cos). Each becomes a part score from -1 to 1: **1 for an exact prediction**, and **0 for a trivial one**, a cell filled with a single well-chosen value:
 
 $$
 S_\text{MAE} = 1 - \frac{\text{MAE}}{\text{MAE}_\text{median}} \qquad
@@ -140,9 +133,9 @@ S_\text{cos} = \frac{\cos - \cos_\text{const}}{1 - \cos_\text{const}}
 $$
 
 * The reference errors $$\text{MAE}_{\text{median}}$$ and $$\text{RMSE}_{\text{mean}}$$ are those of filling the cell with the median, or the mean, intensity of this channel over the training cells.
-* The reference cosine $$\cos_{\text{const}}$$ is the cosine of the real cell with any constant image.
+* The reference cosine $$\cos_{\text{const}}$$ is the cosine of the real cell with any constant image, except 0 everywhere.
 * A prediction worse than the trivial one scores below 0, down to -1 (twice the error of the trivial one): each part score is clipped to \[-1, 1].
-* A cell whose real crop is flat inside its mask has no $$S_\text{cos}$$, as any constant image is then exact: its pixel score is the mean of the other two.
+* A cell whose real crop is flat inside its mask has no $$S_\text{cos}$$, as any constant image is then exact: it is left out of the average of $$S_\text{cos}$$.
 
 The pixel score is their mean:
 
@@ -180,35 +173,88 @@ where $$\hat{e}_i$$ and $$e_i$$ are the embeddings of the predicted and real cro
 
 #### Handcrafted features
 
-Biologists describe lipid droplets and mitochondria with measurements: how many droplets a cell holds and how large they are, how much of the cell the mitochondria cover, whether they are long or fragmented, how branched they are. The scoring code measures **23 of them** on each cell: 9 on BODIPY and 14 on MitoTracker. It finds the droplets and the mitochondria with [ilastik](https://www.ilastik.org/) pixel classifiers trained by the EWSC at Broad.
+Biologists describe lipid droplets and mitochondria with measurements: how many droplets a cell holds and how large they are, how much of the cell the mitochondria cover, whether they are long or fragmented, how branched they are. The scoring code measures **23 of them** on each cell: 9 on BODIPY and 14 on MitoTracker. It finds the droplets and the mitochondria with [ilastik](https://www.ilastik.org/) pixel classifiers trained by the Eric and Wendy Schmidt Center (EWSC) at the Broad Institute.
 
-Each feature is standardized, so that every feature counts equally: a logarithm first for the skewed ones, then its median over reference cells is subtracted and the result divided by its spread, and clipped to \[-8, 8]. A missing feature counts as the median. $$S_\text{features}$$ is then the cosine between the features of your predicted cell and those of the real cell, for each channel.
+Each feature is standardized, so that every feature counts equally: a logarithm first for the skewed ones, then its median over reference cells is subtracted and the result divided by its spread, and clipped to \[-8, 8]. $$S_\text{features}$$ is then the cosine between the features of your predicted cell and those of the real cell, for each channel. A few real cells have no measurable feature in a channel: they are left out of this average.
+
+A missing feature (`NaN`) counts as the median, except for the 6 features marked with 0 in the table below. There, it means that no droplet was found, so it counts as 0.
+
+<details>
+
+<summary>The 23 features</summary>
+
+The cytoplasm is the cell without its nucleus. Droplets and mitochondria are those found by the classifiers; _bright_ is a BODIPY intensity above a fixed threshold.
+
+| Feature                                         | What it measures                                                                                       | If missing |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------ | ---------- |
+| **BODIPY**                                      |                                                                                                        |            |
+| `Unmix_BODIPY_Cyto_Mean`                        | Mean intensity in the cytoplasm, in counts                                                             | median     |
+| `Unmix_LD_AreaFractionCyto`                     | Share of the cytoplasm covered by droplets                                                             | 0          |
+| `Thr_BODIPY_BrightAreaFrac_Cyto`                | Share of the cytoplasm that is bright                                                                  | median     |
+| `Thr_LD_MeanArea_um2`                           | Mean area of the bright spots, in µm²                                                                  | 0          |
+| `LD_Area_um2_p90`                               | Area of the large droplets (90th percentile), in µm²                                                   | 0          |
+| `Unmix_LD_LargeAreaFraction`                    | Share of the droplet area that is in large droplets (over about 4 µm²)                                 | 0          |
+| `LD_CountPer100um2Cyto`                         | Number of droplets per 100 µm² of cytoplasm                                                            | median     |
+| `Thr_LD_Count`                                  | Number of bright spots                                                                                 | 0          |
+| `NucLipid_AreaFrac`                             | Share of the nucleus that is bright                                                                    | 0          |
+| **MitoTracker**                                 |                                                                                                        |            |
+| `Cytoplasm_MitoTracker_Intensity_MeanIntensity` | Mean intensity in the cytoplasm, in counts / 65,535                                                    | median     |
+| `Mito_CV_cyto`                                  | How uneven the intensity is in the cytoplasm (standard deviation / mean)                               | median     |
+| `Cytoplasm_MitoTracker_Granularity_1` to `_4`   | Texture: how much of the signal is in structures of each size, from the finest (1) to the coarsest (4) | median     |
+| `Cell_MitoTracker_Intensity_MassDisplacement`   | Distance between the center of the signal and the center of the cell, in pixels                        | median     |
+| `v2_Mito_AreaFractionCyto`                      | Share of the cytoplasm covered by mitochondria                                                         | median     |
+| `v2_Mito_FragmentCountPer100um2Cyto`            | Number of separate fragments per 100 µm² of cytoplasm                                                  | median     |
+| `v2_Mito_FragmentArea_um2_mean`                 | Mean area of a fragment, in µm²                                                                        | median     |
+| `v2_Mito_LargestFragmentShare`                  | Share of the mitochondria area that is in the largest fragment                                         | median     |
+| `v2_Mito_SkeletonLengthPerFragment_um`          | Mean length of a fragment, along its center lines, in µm                                               | median     |
+| `v2_Mito_BranchPerFragment`                     | Mean number of branch points of a fragment                                                             | median     |
+| `v2_Mito_Elongation_mean`                       | How elongated the fragments are (length / width)                                                       | median     |
+
+</details>
 
 #### You submit the embeddings and the features
 
 Your submission includes the DINOv2 embeddings and the handcrafted features of your predicted cells (see [Output](crunch-1.md#output)). You can compute them from your predicted crops, or predict them directly with a dedicated model.
 
-The quickstarter does the first: it computes the embeddings of its predicted crops with the scorer's DINOv2 code, and measures their features with the EWSC's code and classifiers, exactly as they were measured on the real cells. This only needs your predicted BODIPY and MitoTracker, and the cell and nucleus masks.
-
-{% hint style="info" %}
-The code that measures the features is in the quickstarter. It needs two packages that are not on PyPI, `vigra` and `fastfilters`. They are already available in the cloud; on Linux, Colab or Kaggle, install our builds (on Windows, use [WSL](https://learn.microsoft.com/en-us/windows/wsl/about)):
-
-`pip install --no-deps --index-url https://wheels.crunchdao.com/simple vigra==1.12.3 fastfilters==0.3.post5`
-{% endhint %}
+The quickstarter does the first, with the [competition's package](crunch-1.md#python-package). This only needs your predicted BODIPY and MitoTracker, and the cell and nucleus masks.
 
 ### Public and private leaderboards
 
 * During the competition, submissions are scored on the **validation** cells, and the public leaderboards are refreshed every week. If you submitted predictions, only the validation cells of your file are scored.
 * After the submission deadline, the **test** cells are scored once: code submissions are re-run on them, and for prediction submissions the test cells of the file are scored. The private leaderboards decide the final ranking.
-* **Only the submission you select is evaluated on the test cells**, whatever its type. Select it before the selection deadline.
+* **Only the run you select is evaluated on the test cells**, whether it comes from code or from predictions ([why a run, and not a submission?](https://docs.crunchdao.com/competitions/participate#why-a-run-and-not-a-submission)). One run counts for both leaderboards. [Select it](https://docs.crunchdao.com/competitions/participate#select) before the selection deadline; if you do not, your last successful run is used.
+* Selecting a run does not change the public leaderboards: they show your best scores, not those of the run you selected.
+* On each leaderboard, only scores better than the baseline are eligible for a prize: the U-Net of the quickstarter, with its default parameters (validation scores: TBD). You can win a prize on both leaderboards.
+
+## Python package
+
+[`crunch-broad-liver-1`](https://github.com/crunchdao/crunch-broad-liver-1) is a small Python package with the code that is the same for everyone. Using it is optional, and the quickstarter already does.
+
+| To                                                       | Use                                                                                                                                                                   |
+| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Compute the DINOv2 embeddings of your predictions        | [`DinoEmbedder`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/embedding.py)                                                     |
+| Measure their handcrafted features, with the EWSC's code | [`FeatureExtractor`](https://github.com/crunchdao/crunch-broad-liver-1/tree/master/crunch_broad_liver_1/feature_extraction), or `FeatureExtractorPool` for many cells |
+| Write the three prediction files                         | [`PredictionFilesWriter`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/_prediction.py)                                          |
+| Score your predictions on training cells                 | [`LocalScorer`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/scoring.py)                                                        |
+| Type your functions                                      | [`Cell`, `TrainingCell`, `CellDataset`, `PredictionWriter`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/_interface.py)         |
+
+```bash
+pip install crunch-broad-liver-1
+```
+
+{% hint style="info" %}
+Measuring the handcrafted features needs two more packages that are not on PyPI. [Install them](https://github.com/crunchdao/crunch-broad-liver-1#install) with pip on Linux, Colab and Kaggle, or with conda on Mac and Windows. Everything else works without them.
+{% endhint %}
 
 ## Submission
 
 There are two ways to submit. Both need a [method description](crunch-1.md#method-description).
 
-<table><thead><tr><th width="171.396240234375">Method</th><th>Code</th><th>Predictions</th></tr></thead><tbody><tr><td>You submit</td><td>A notebook or a script with <code>train()</code> and <code>infer()</code></td><td>The three prediction files, computed on your own machine</td></tr><tr><td>Validation cells</td><td>Predicted by your code, in the cloud</td><td>Included in your file</td></tr><tr><td>Test cells</td><td>Predicted by your code, re-run in the cloud after the deadline</td><td>Included in your file from the start</td></tr><tr><td>Data to download</td><td><code>default</code> (or <code>small</code> to start)</td><td><code>large</code></td></tr><tr><td>Expected Size</td><td>~4 GB</td><td>~7.5 GB</td></tr></tbody></table>
+<table><thead><tr><th width="171">Method</th><th>Code</th><th>Predictions</th></tr></thead><tbody><tr><td>You submit</td><td>A notebook or a script with <code>train()</code> and <code>infer()</code></td><td>The three prediction files, computed on your own machine</td></tr><tr><td>Validation cells</td><td>Predicted by your code, in the cloud</td><td>Included in your file</td></tr><tr><td>Test cells</td><td>Predicted by your code, re-run in the cloud after the deadline</td><td>Included in your file from the start</td></tr><tr><td>Data to download</td><td><code>small</code> is enough: the cloud has the full data. <code>default</code> to train on your own machine</td><td><code>large</code></td></tr><tr><td>Expected Size</td><td>~4 GB</td><td>~7.5 GB</td></tr></tbody></table>
 
-Either way, the prediction files must not exceed **12 GiB** in total.
+Either way, the prediction files must not exceed **12 GiB** in total. This replaces the [general limit](https://docs.crunchdao.com/competitions/participate/resources-limit) of 5 GB.
+
+New to the platform? [The documentation](https://docs.crunchdao.com/competitions/participate) explains every step: registering, setting up a notebook or a script, testing, submitting and running in the cloud. Start from the [page of the competition](https://hub.crunchdao.com/competitions/broad-liver-1), where you also accept the [rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules).
 
 ### Output
 
@@ -227,8 +273,9 @@ prediction_images.tar
 ```
 
 * Each crop is centered like the input crops, in raw intensity counts.
-* **Only the pixels inside the cell mask are kept**: every pixel outside it is set to 0. `PredictionWriter` does it for you.
+* **Only the pixels inside the cell mask are kept**: every pixel outside it is set to 0.
 * The TIFF itself must not be compressed: gzip already does it.
+* The archive has no directories: the name of a file is only `<cell_id>.tif.gz`.
 * The theoretical maximum size of a `.tif.gz` file is about 263 KB; files over 288 KiB are refused. With only the cell kept, most files are much smaller.
 
 #### `prediction_embedding.parquet`
@@ -254,7 +301,7 @@ The columns must be:
 * the 23 features, named like the columns of `train/features.parquet` (float64)
 
 {% hint style="info" %}
-A feature can be `NaN` if you cannot predict it (it then [counts as the median](crunch-1.md#handcrafted-features)), but never infinite.
+A feature can be `NaN` if you cannot predict it (it then [counts as the median, or as 0](crunch-1.md#handcrafted-features)), but never infinite.
 {% endhint %}
 
 ### Option 1: Code
@@ -263,6 +310,9 @@ A feature can be `NaN` if you cannot predict it (it then [counts as the median](
 
 {% code title="Python Notebook Cell" %}
 ```python
+from crunch_broad_liver_1 import Cell, CellDataset, PredictionWriter, TrainingCell
+
+
 def train(
     dataset: CellDataset[TrainingCell],
     model_directory_path: str,
@@ -288,53 +338,20 @@ def infer(
 ```
 {% endcode %}
 
-We highly suggest this approach because of the following features:
+Good to know:
 
 * `prediction_writer.write()` saves each cell to disk immediately, so memory use stays flat however many cells there are. It sets the pixels outside the cell to 0, and writes the [three files](crunch-1.md#output) once `infer()` returns.
 * Write **every cell exactly once**: writing a cell twice, or a cell that is not in the dataset, raises an error at once, and a missing cell raises an error at the end.
-* `image`, `embedding` and `features` can be NumPy arrays or PyTorch tensors, also on the GPU.
+* `image` is either in counts / 65,535 (decimal numbers, like `target`) or in raw counts (`uint16`).
+* NumPy arrays and PyTorch tensors both work.
 
-The objects look like this:
+Each `cell` holds:
 
-```python
-class Cell(Protocol):
-    cell_id: str
-    condition: int               # 0-2 = normoxia baseline, low FFA, high FFA; 3-5 = the same in hypoxia
-    inputs: numpy.ndarray        # float32 [3, 256, 256]: Hoechst, Phalloidin/WGA, brightfield, in counts / 65535
-    cell_mask: numpy.ndarray     # bool [256, 256]
-    nucleus_mask: numpy.ndarray  # bool [256, 256]
+<table><thead><tr><th width="160">Attribute</th><th>Content</th></tr></thead><tbody><tr><td><code>cell_id</code></td><td>its name, for example <code>normoxia-r01c02-6</code></td></tr><tr><td><code>condition</code></td><td>0 to 2: normoxia with no, low or high FFA; 3 to 5: the same in hypoxia</td></tr><tr><td><code>inputs</code></td><td>float32 [3, 256, 256]: Hoechst, Phalloidin/WGA and brightfield, in counts / 65,535</td></tr><tr><td><code>cell_mask</code>,<br><code>nucleus_mask</code></td><td>bool [256, 256]: the pixels of the cell, and those of them that belong to a nucleus</td></tr><tr><td><code>target</code></td><td>training cells only, float32 [2, 256, 256]: BODIPY and MitoTracker, in counts / 65,535, 0 where not released</td></tr><tr><td><code>visible</code></td><td>training cells only, bool [256, 256]: the pixels where <code>target</code> is released</td></tr></tbody></table>
 
+A `dataset` also gives the rows of `cells.csv` (`dataset.metadata`), the [embeddings and the features](crunch-1.md#precomputed-embeddings) (`dataset.embeddings["Hoechst"]`, `dataset.features`), and one cell by its name (`dataset["normoxia-r01c02-6"]`). Everything is described in [`_interface.py`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/_interface.py).
 
-class TrainingCell(Cell, Protocol):
-    target: numpy.ndarray        # float32 [2, 256, 256]: BODIPY, MitoTracker, in counts / 65535 (0 where not released)
-    visible: numpy.ndarray       # bool [256, 256]: pixels where `target` is released
-
-
-CellType = TypeVar("CellType", bound=Cell, covariant=True)
-
-
-class CellDataset(Protocol[CellType]):
-    metadata: pandas.DataFrame                # the rows of cells.csv, in dataset order
-    cell_ids: list[str]
-    embeddings: Mapping[str, numpy.ndarray]   # channel name -> float32 [N, 384], in dataset order
-    features: pandas.DataFrame                # training cells only: [N, 23], indexed by cell_id
-
-    def __len__(self) -> int: ...
-    def __iter__(self) -> Iterator[CellType]: ...
-    def __getitem__(self, key: int | str) -> CellType: ...  # by position or by cell_id
-    def cell_mask(self, key: int | str) -> numpy.ndarray: ...  # the cell mask alone, faster than the whole cell
-
-
-class PredictionWriter(Protocol):
-    def write(self, cell_id: str, image: numpy.ndarray, embedding: numpy.ndarray, features: numpy.ndarray) -> None:
-        """
-        - `image`: [2, 256, 256], BODIPY then MitoTracker, either float in counts / 65535 (like `target`) or uint16 counts.
-        - `embedding`: [2, 384], or a dict {"BODIPY": [384], "MitoTracker": [384]}.
-        - `features`: [23] in the order of `dataset.features.columns`, or a dict {feature name: value}.
-        """
-```
-
-The cells are cut from the wells files only when you ask for them, so a dataset takes almost no memory. The training cells have embeddings of the four fluorescent channels; the cells to infer, of Hoechst and Phalloidin/WGA only.
+The cells are cut from the wells files only when you ask for them, so a dataset takes almost no memory.
 
 A dataset can be indexed by position, so it plugs straight into a PyTorch `DataLoader`. Batches come out as the same objects, with stacked arrays:
 
@@ -345,30 +362,47 @@ for batch in loader:
     batch.inputs  # torch.Tensor [64, 3, 256, 256]
 ```
 
-The quickstarter's `infer()` predicts the cells by batches, and measures their features in several processes.
+The workers (`num_workers`) only work on Linux (the cloud, Colab and Kaggle included).
 
-#### Pre-trained models and DINOv2
+#### Pretrained models
 
-You can train on your own machine and submit the weights with your code: upload them in the `resources/` directory with your notebook, and make `train()` do nothing.
+You can train on your own machine and submit the weights with your code: upload them in the `resources/` directory with your notebook, and make `train()` do nothing. Your functions receive this directory as `model_directory_path`.
 
-To use the DINOv2 model of the scorer, add a `dino_directory_path` parameter to `train()` or `infer()`:
+A model trained on the `small` data is likely not good enough: when you create the run, set **Force first train?** to _Yes_ to train it again on the full data.
+
+#### Embeddings and features
+
+To embed and measure your predictions, `infer()` needs the DINOv2 model and the two classifiers of the features. Add these two parameters, and the platform gives you their paths:
 
 ```python
+import crunch_broad_liver_1  # [feature-extraction]
+from crunch_broad_liver_1 import Cell, CellDataset, PredictionWriter
+from crunch_broad_liver_1.embedding import DinoEmbedder
+from crunch_broad_liver_1.feature_extraction import FeatureExtractorPool
+
+
 def infer(
     dataset: CellDataset[Cell],
     prediction_writer: PredictionWriter,
     model_directory_path: str,
     dino_directory_path: str,
+    feature_models_directory_path: str,
 ) -> None:
-    dino = transformers.AutoModel.from_pretrained(dino_directory_path)
-    ...
+    # the pool only measures the features: start it before loading a model on the GPU
+    with FeatureExtractorPool(feature_models_directory_path) as feature_extractor:
+        # used here, not by the processes of the pool
+        embedder = DinoEmbedder(dino_directory_path, device="cuda")
+
+        ...  # predict the images of several cells
+        embeddings = embedder.embed_targets(images, cell_masks)  # [N, 2, 384]
+        features = feature_extractor.measure(images, cell_masks, nucleus_masks)  # [N, 23]
 ```
 
-In the same way, `feature_models_directory_path` is the path of the two classifiers that measure the handcrafted features.
+The comment `# [feature-extraction]` is important, don't remove it: it tells the platform to install what measures the features.
 
 #### Local testing
 
-`crunch_tools.test()` runs your `train()` and `infer()` on your machine, exactly like the cloud does, and saves the [three files](crunch-1.md#output) in `prediction/`.
+`crunch_tools.test()` runs your `train()` and `infer()` on your machine, exactly like the cloud does (in a script: `crunch test`), and saves the [three files](crunch-1.md#output) in `prediction/`.
 
 The cells to infer have no released target, so to score your model locally, set `LOCAL_TEST_PERCENT` to keep part of the training cells aside:
 
@@ -381,68 +415,49 @@ LOCAL_TEST_PERCENT = 0.1  # 10% of the training cells, only used by crunch_tools
 * `infer()` predicts them instead of the cells to infer.
 * With 0, or without the variable, `infer()` predicts the cells to infer, as in the cloud.
 
-The quickstarter then scores these predictions on both leaderboards, and compares them with a simple baseline. It contains the code of every metric, written out in full, so you can read it, debug with it, or adapt it.
+`LocalScorer` then [scores these predictions](https://github.com/crunchdao/crunch-broad-liver-1#score-it-locally) with the metrics of both leaderboards. The quickstarter shows how, and compares them with the average cell of each condition.
 
 ### Option 2: Predictions
 
-Download the `large` dataset, predict **every cell to infer** (validation and test), and upload the three prediction files with your method description. Only the validation cells are scored during the competition, and the test cells after the deadline.
+Get the setup command on the [page of the competition](https://hub.crunchdao.com/competitions/broad-liver-1), with the size _Local Large_: it creates your project and downloads the `large` dataset (the other sizes do not have the test cells, and their predictions are refused). Then predict **every cell to infer** (validation and test), and upload the three prediction files with your method description. Only the validation cells are scored during the competition, and the test cells after the deadline.
 
-To write the three files yourself:
+`PredictionFilesWriter` writes the three files. It works like the `prediction_writer` of `infer()`, with the same checks:
 
 ```python
-import gzip
-import io
-import tarfile
+import crunch
+from crunch_broad_liver_1 import PredictionFilesWriter
 
-import pandas
-import pyarrow.parquet
-import tifffile
+crunch_tools = crunch.load_notebook(__name__)  # works in a script too!
 
-# the images, 0 outside each cell
-with tarfile.open("prediction_images.tar", "w") as tar:
-    for cell_id, image in my_images:  # image: uint16 [2, 256, 256]
-        buffer = io.BytesIO()
-        tifffile.imwrite(buffer, image)  # uncompressed TIFF, the default
+train_dataset, infer_dataset = crunch_tools.load_data()
 
-        # mtime=0: the same image always gives the same bytes (gzip stores the current time otherwise)
-        data = gzip.compress(buffer.getvalue(), mtime=0)
-
-        info = tarfile.TarInfo(f"{cell_id}.tif.gz")
-        info.size = len(data)
-        tar.addfile(info, io.BytesIO(data))
-
-# the embeddings: my_embeddings is float32 [N, 768], BODIPY then MitoTracker, in the order of cell_ids
-columns = [f"{channel}_{index}" for channel in ("BODIPY", "MitoTracker") for index in range(384)]
-embedding = pandas.DataFrame(my_embeddings, columns=columns)
-embedding.insert(0, "cell_id", cell_ids)
-embedding.to_parquet("prediction_embedding.parquet", index=False)
-
-# the features: my_features is [N, 23], in the order of the columns of train/features.parquet
-feature_names = pyarrow.parquet.read_schema("data/train/features.parquet").names[1:]  # reads only the header, after cell_id
-features = pandas.DataFrame(my_features, columns=feature_names)
-features.insert(0, "cell_id", cell_ids)
-features.to_parquet("prediction_features.parquet", index=False)
+with PredictionFilesWriter("prediction", infer_dataset) as prediction_writer:
+    for cell in infer_dataset:
+        ...  # predict the cell, as in infer()
+        prediction_writer.write(cell.cell_id, image, embedding, features)
 ```
 
-Once extracted, each image can be read back with `tifffile.imread(gzip.open(path, "rb"))`.
+If you already have `train()` and `infer()`, `crunch_tools.test()` writes the same files for you, with `LOCAL_TEST_PERCENT = 0`.
 
-Put the three files and your [`Method description.md`](crunch-1.md#method-description) in the `prediction/` directory of your project, then send them:
+You can also [write them without the package](https://github.com/crunchdao/crunch-broad-liver-1#want-to-do-it-manually), as long as they follow the [format](crunch-1.md#output).
+
+Add your [`Method description.md`](crunch-1.md#method-description) to the `prediction/` directory of your project, next to the three files, then send them:
 
 ```bash
 crunch push-prediction
 ```
 
-Every file of the directory is sent, up to 12 GiB in total. The files are checked on your machine before the upload, then on the platform against the validation and test cells. Only the validation cells are scored during the competition.
+Leave only these four files in the directory: any other file is refused. The platform then checks them against the validation and test cells.
 
 ### Method description
 
-Every submission must include a `Method description.md` file with three sections. Write at least five sentences in each:
+Every submission must include a `Method description.md` file with three sections. Use exactly these titles (`# Method Description`, for example), and write at least five sentences in each:
 
 1. **Method Description**: how your model works, and how you derive the predictions from it.
 2. **Rationale**: why you chose this approach.
 3. **Data and Resources Used**: the datasets, pretrained models and other resources you used.
 
-Notebook users write it in a Markdown cell of the notebook, as shown at the end of the quickstarter. For a prediction submission, it is a file in the `prediction/` directory, next to the three prediction files. It must be provided with the submission: changing it later means submitting again. The EWSC at Broad reviews every method description at the end of the competition.
+Notebook users write it in a Markdown cell of the notebook, as shown at the end of the quickstarter. In a script submission, the file is next to `main.py`. For a prediction submission, it is a file in the `prediction/` directory, next to the three prediction files. It must be provided with the submission: changing it later means submitting again. The EWSC at Broad reviews every method description at the end of the competition.
 
 ## Methodology Suggestions
 
@@ -452,6 +467,37 @@ Notebook users write it in a Markdown cell of the notebook, as shown at the end 
 * **Generative models**: diffusion models or GANs can produce realistic textures instead of blurry averages.
 * **Pretrained encoders**: DINOv2 or other vision models, fine-tuned or frozen, as feature extractors.
 * **Outside data and models**: allowed if they are public and cited (see [External Resources](./#external-resources)).
+
+## Advanced
+
+You do not need this section to take part.
+
+### Reading the data yourself
+
+For example, to use larger crops. `dataset.wells_directory` is where the wells files are, also in the cloud. Each file is a [BigTIFF](https://en.wikipedia.org/wiki/TIFF#BigTIFF) holding three images per well:
+
+<table><thead><tr><th width="121">Image</th><th width="160">Type</th><th>Content</th></tr></thead><tbody><tr><td><code>image</code></td><td>uint16 [H, W, 5]</td><td>Hoechst, Phalloidin/WGA, brightfield, BODIPY, MitoTracker</td></tr><tr><td><code>labels</code></td><td>uint32 [H, W, 2]</td><td>the number of the cell at each pixel, then the number of its nucleus (0 for none)</td></tr><tr><td><code>visible</code></td><td>uint8 [H, W]</td><td>1 where BODIPY and MitoTracker are released</td></tr></tbody></table>
+
+* BODIPY and MitoTracker are 0 outside the training regions, and every pixel far from all the cells is 0.
+* The description of each image says which one it is: `{"plate": "normoxia", "well": "r01c02", "kind": "image"}`.
+* In `cells.csv`, `file` is the wells file of the cell, `y` and `x` the position of its center in the well image, in pixels, and `label` its number in `labels`.
+* Reading them with `tifffile` needs the `imagecodecs` package. The [competition's package](crunch-1.md#python-package) installs it.
+* Rows of the `.npy` files in `embeddings/` follow the order of `cells.csv`.
+
+The quickstarter cuts a crop from a wells file by hand. A few things to know:
+
+* Your prediction must stay 256 × 256.
+* With `DataLoader` workers, open the file in each worker.
+* `LOCAL_TEST_PERCENT` only hides the pixels that `dataset` gives you: in the files, the targets of the cells kept aside are still visible.
+
+### Predicting the features directly
+
+Keep the predicted features at 0 or above: a negative value can count as missing. Only `Cytoplasm_MitoTracker_Granularity_1` can really be negative.
+
+### Using scripts
+
+* Code submission: write `crunch-broad-liver-1[feature-extraction]` in `requirements.txt`. The comment after the import only works in notebooks.
+* On Mac and Windows, create a `FeatureExtractorPool` under `if __name__ == "__main__":`.
 
 ## FAQ
 
