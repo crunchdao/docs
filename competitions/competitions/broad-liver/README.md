@@ -57,7 +57,7 @@ Each dye lights up one part of the cell. The four dyes give four grayscale image
 
 <table><thead><tr><th width="221.32080078125">Stain</th><th>Shows</th></tr></thead><tbody><tr><td><a href="https://en.wikipedia.org/wiki/Hoechst_stain">Hoechst</a></td><td>DNA, so the <a href="https://en.wikipedia.org/wiki/Cell_nucleus">nucleus</a></td></tr><tr><td><a href="https://en.wikipedia.org/wiki/Phalloidin">Phalloidin</a> / <a href="https://en.wikipedia.org/wiki/Wheat_germ_agglutinin">WGA</a></td><td><a href="https://en.wikipedia.org/wiki/Actin">Actin</a> (the skeleton of the cell), its outer membrane, the <a href="https://en.wikipedia.org/wiki/Golgi_apparatus">Golgi apparatus</a></td></tr><tr><td><a href="https://en.wikipedia.org/wiki/BODIPY">BODIPY</a></td><td><a href="https://en.wikipedia.org/wiki/Lipid_droplet">Lipid droplets</a> (stored fat)</td></tr><tr><td>MitoTracker Red</td><td><a href="https://en.wikipedia.org/wiki/Mitochondrion">Mitochondria</a></td></tr></tbody></table>
 
-<figure><img src="../../../.gitbook/assets/image (169).png" alt="The four channels of the same field of view, separately and overlaid"><figcaption><p>The same cells in the four channels. They were exposed to free fatty acids: green lipid droplets fill them.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/stains.png" alt="The four channels of the same field of view, separately and overlaid"><figcaption><p>The same cells in the four channels. They were exposed to free fatty acids: green lipid droplets fill them.</p></figcaption></figure>
 
 The cells are grown in different environments, to see how they respond to stress: normal culture (**baseline**), extra [fatty acids](https://en.wikipedia.org/wiki/Fatty_acid) (**FFA**), **low oxygen** ([hypoxia](https://en.wikipedia.org/wiki/Hypoxia_\(medicine\))), or both. Each Part page lists its conditions.
 
@@ -86,7 +86,7 @@ Each Part has its own dates, and some of them overlap. The competition runs from
 | Part 3 | April 1, 2027     | June 1, 2027  | 2 months   |
 | Part 4 | April 13, 2027    | July 15, 2027 | 3 months   |
 
-<figure><img src="../../../.gitbook/assets/timeline.png" alt="The four Parts of the competition on a calendar, from December 2026 to July 2027, each followed by late submissions until July 15, 2027"><figcaption><p>The four Parts of the competition. After its submission deadline, each Part stays open for late submissions until the competition ends.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/timeline (1).png" alt="The four Parts of the competition on a calendar, from December 2026 to July 2027, each followed by late submissions until July 15, 2027"><figcaption><p>The four Parts of the competition. After its submission deadline, each Part stays open for late submissions until the competition ends.</p></figcaption></figure>
 
 After the submission deadline of a Part, you can keep submitting to it until the end of the competition, on July 15, 2027: **late submissions**. They let you keep improving your model and compare it with the others, for example while you work on the next Parts, but **no prize is awarded** for them.
 
@@ -102,7 +102,7 @@ The cells grow in a [plate](https://en.wikipedia.org/wiki/Microplate): a tray of
 
 A well is named after its position: `r06c09` is the well in row 6, column 9. The microscope photographs each well as many tiles, which are stitched into one large image per channel.
 
-<figure><img src="../../../.gitbook/assets/image (171).png" alt="A plate, one of its wells with its cells, and a field of view inside the well"><figcaption><p>From a plate to one of its wells, then to a small field of view inside that well.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/plate-well.png" alt="A plate, one of its wells with its cells, and a field of view inside the well"><figcaption><p>From a plate to one of its wells, then to a small field of view inside that well.</p></figcaption></figure>
 
 ## Evaluation
 

@@ -45,7 +45,7 @@ Each leaderboard is ranked on one combined score.
 * **Selection deadline**: TBD
 * **Final evaluation on the test cells**: TBD
 
-<figure><img src="../../../.gitbook/assets/timeline-part-1.png" alt="Part 1 on a calendar: start on December 21, 2026, submission deadline on March 1, 2027, final evaluation after it, late submissions until July 15, 2027"><figcaption><p>The dates of Part 1. After the submission deadline, Part 1 stays open for late submissions until the competition ends.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/timeline-part-1 (1).png" alt="Part 1 on a calendar: start on December 21, 2026, submission deadline on March 1, 2027, final evaluation after it, late submissions until July 15, 2027"><figcaption><p>The dates of Part 1. After the submission deadline, Part 1 stays open for late submissions until the competition ends.</p></figcaption></figure>
 
 After the submission deadline of Part 1, you can keep submitting until the end of the competition, on July 15, 2027: **late submissions**. They let you keep improving your model and compare it with the others, for example while you work on the next Parts, but **no prize is awarded** for them.
 
@@ -65,7 +65,7 @@ Some cells are left out of the data:
 * cells whose nucleus does not fit entirely in their crop;
 * cells more than 2.7 mm from the center of the well image.
 
-<figure><img src="../../../.gitbook/assets/image (174).png" alt="The four channels, the masks and a composite of one FFA cell"><figcaption><p>One training cell exposed to free fatty acids; the dashed line is its cell mask. Hoechst and Phalloidin/WGA are given for every cell; the two channels to predict are hidden for the cells to infer. The brightfield image is not shown.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/cell-crop.png" alt="The four channels, the masks and a composite of one FFA cell"><figcaption><p>One training cell exposed to free fatty acids; the dashed line is its cell mask. Hoechst and Phalloidin/WGA are given for every cell; the two channels to predict are hidden for the cells to infer. The brightfield image is not shown.</p></figcaption></figure>
 
 ### Training, validation and test regions
 
@@ -75,7 +75,7 @@ Each well is divided into three kinds of regions. Validation and test regions ar
 * **Validation**: the channels to predict are hidden. Validation cells make the **public leaderboard** during the competition.
 * **Test**: the channels to predict are hidden. Test cells make the **private leaderboard**, which decides the final ranking.
 
-<figure><img src="../../../.gitbook/assets/image (175).png" alt="The regions of one well: training, a validation column and a test column, with every cell at its center and the cells left out in gray"><figcaption><p>The regions of one well, with every cell at its center. The gray cells are left out, most of them beyond the dashed circle.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/regions.png" alt="The regions of one well: training, a validation column and a test column, with every cell at its center and the cells left out in gray"><figcaption><p>The regions of one well, with every cell at its center. The gray cells are left out, most of them beyond the dashed circle.</p></figcaption></figure>
 
 A cell belongs to the region its center falls in, so the crop of a training cell near a column can overlap a hidden region. There, the hidden channels are set to **0**, and a `visible` mask tells you which pixels are released.
 
@@ -118,7 +118,7 @@ For every cell, we release the [DINOv2](https://github.com/facebookresearch/dino
 
 **Only the cell counts.** Before anything is measured, every pixel **outside the cell mask** is set to 0, in your predicted crop and in the real one alike. Those pixels never change your score, and you can leave them at 0.
 
-<figure><img src="../../../.gitbook/assets/image (176).png" alt="A predicted crop, the cell mask, and the crop that is saved and scored: only the pixels inside the cell"><figcaption><p>What happens to a predicted crop: only the pixels inside the cell mask are saved and scored. Here, a real crop stands in for a prediction.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/cell-mask-rule.png" alt="A predicted crop, the cell mask, and the crop that is saved and scored: only the pixels inside the cell"><figcaption><p>What happens to a predicted crop: only the pixels inside the cell mask are saved and scored. Here, a real crop stands in for a prediction.</p></figcaption></figure>
 
 Every score is computed for each cell and each predicted channel, then averaged over the cells and over the two channels. _Higher is better._ The code of every metric is [public](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/scoring.py).
 
