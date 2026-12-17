@@ -53,7 +53,7 @@ After the submission deadline of Part 1, you can keep submitting until the end o
 
 ### Cells and crops
 
-Software finds every cell and its nucleus in the well images: [this is called ](#user-content-fn-3)[^3]segmentation[^3] ([see Wikipedia](https://en.wikipedia.org/wiki/Image_segmentation)). Each cell is then a **crop of 256 × 256 pixels, 76** [**µm**](#user-content-fn-4)[^4] **wide, centered on the cell**. A crop holds:
+Software finds every cell and its nucleus in the well images: this is called segmentation[^3]. Each cell is then a **crop of 256 × 256 pixels, 76** [**µm**](#user-content-fn-4)[^4] **wide, centered on the cell**. A crop holds:
 
 * the channels and the brightfield image, as raw intensity counts[^5], padded with zeros past the edge of the well image;
 * the **cell mask**: the pixels of this cell, without its neighbors;
@@ -545,7 +545,7 @@ Yes, if they are publicly available, you have the right to use them, and you cit
 
 [^2]: Adding fatty acids to the culture overloads the cells with fat, like the liver cells of a person with metabolic liver disease
 
-[^3]: Done by deep learning models: <a href="https://github.com/MouseLand/cellpose" target="_blank">Cellpose</a> for the cells and <a href="https://github.com/stardist/stardist" target="_blank">StarDist</a> for the nuclei.
+[^3]: Done by deep learning models: <a href="https://github.com/MouseLand/cellpose" target="_blank">Cellpose</a> for the cells and <a href="https://github.com/stardist/stardist" target="_blank">StarDist</a> for the nuclei. See <a href="https://en.wikipedia.org/wiki/Image_segmentation" target="_blank">image segmentation</a> on Wikipedia.
 
 [^4]: A micrometer (µm) is a thousandth of a millimeter. One pixel of these images is 0.30 µm.
 
