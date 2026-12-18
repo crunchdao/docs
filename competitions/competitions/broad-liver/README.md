@@ -8,7 +8,7 @@ coverY: 0
 
 # Metabolic Liver Disease ML Competition
 
-Organized by the [Eric and Wendy Schmidt Center](https://www.ericandwendyschmidtcenter.org/ml-competitions/metabolic-liver-disease-machine-learning-competition), Diabetes Initiative, the Novo Nordisk Foundation Center for Genomic Mechanisms of Disease at the Broad Institute and Massachusetts General Hospital. Hosted by CrunchDAO.
+Organized by the [Eric and Wendy Schmidt Center](https://www.ericandwendyschmidtcenter.org/ml-competitions/metabolic-liver-disease-machine-learning-competition), Diabetes Initiative, the Novo Nordisk Foundation Center for Genomic Mechanisms of Disease at the Broad Institute and Massachusetts General Hospital. Hosted by Crunch.
 
 Metabolic liver disease starts when liver cells store too much fat. Over time, the fat damages the cells and can scar the liver, and treatment options are still limited. Researchers still know little about which genes protect liver cells from this damage, and these genes could lead to new drug targets. To find them, scientists at the Broad Institute grew human liver cells in the lab and photographed every cell under a microscope: in normal conditions, with extra fat, with low oxygen, or both. In some of these experiments, they also turned down one gene in each cell, to see what changes.
 
