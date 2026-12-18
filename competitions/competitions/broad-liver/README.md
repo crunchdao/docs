@@ -115,23 +115,23 @@ A well is named after its position: `r06c09` is the well in row 6, column 9. The
 
 The prize pool is **$50,000**, paid in US dollars, or in another currency or USDC (if the winner asks for it). Your final prize is the sum of your prizes on every leaderboard you rank on.
 
-* **Part 1**: two leaderboards of $5,000 each ($10,000).
+* **Part 1**: two leaderboards of $3,500 each ($7,000).
 * **Parts 2 and 3**: three leaderboards of $3,500 each ($10,500 per Part).
-* **Part 4**: a single leaderboard of $19,000.
+* **Part 4**: a single leaderboard of $22,000.
 
-| Rank                      | Part 1, per leaderboard | Parts 2 and 3, per leaderboard | Part 4      |
-| ------------------------- | ----------------------- | ------------------------------ | ----------- |
-| 1st                       | $1,750                  | $1,225                         | $6,650      |
-| 2nd                       | $1,000                  | $700                           | $3,800      |
-| 3rd                       | $600                    | $420                           | $2,280      |
-| 4th                       | $400                    | $280                           | $1,520      |
-| 5th                       | $300                    | $210                           | $1,140      |
-| 6th                       | $250                    | $175                           | $950        |
-| 7th                       | $250                    | $175                           | $950        |
-| 8th                       | $200                    | $140                           | $760        |
-| 9th                       | $150                    | $105                           | $570        |
-| 10th                      | $100                    | $70                            | $380        |
-| **Total per leaderboard** | **$5,000**              | **$3,500**                     | **$19,000** |
+| Rank                      | Parts 1, 2 and 3, per leaderboard | Part 4      |
+| ------------------------- | --------------------------------- | ----------- |
+| 1st                       | $1,225                            | $7,700      |
+| 2nd                       | $700                              | $4,400      |
+| 3rd                       | $420                              | $2,640      |
+| 4th                       | $280                              | $1,760      |
+| 5th                       | $210                              | $1,320      |
+| 6th                       | $175                              | $1,100      |
+| 7th                       | $175                              | $1,100      |
+| 8th                       | $140                              | $880        |
+| 9th                       | $105                              | $660        |
+| 10th                      | $70                               | $440        |
+| **Total per leaderboard** | **$3,500**                        | **$22,000** |
 
 Each Part page describes its leaderboards.
 
@@ -139,7 +139,7 @@ Each Part page describes its leaderboards.
 
 You may use external resources, such as other imaging datasets, gene ontologies, or pretrained models and embeddings, if they are publicly available, you have the right to use them, and you cite each of them with its source in your method description. A submission that uses a dataset or a model without citing it is not eligible for a prize.
 
-Open-source code must meet the license conditions of the [competition rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules) (section 5.3).
+Open-source code must meet the license conditions of the [competition rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules) (section 6.3).
 
 When in doubt about a dataset or a model, ask on the [forum](https://forum.crunchdao.com/) or [Discord](https://discord.crunchdao.com/) before using it.
 
