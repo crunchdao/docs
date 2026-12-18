@@ -113,7 +113,7 @@ A well is named after its position: `r06c09` is the well in row 6, column 9. The
 
 ## Prizes
 
-The prize pool is **$50,000**, paid in US dollars, or in another currency or USDC (if the winner asks for it). Your final prize is the sum of your prizes on every leaderboard you rank on.
+The prize pool is **$50,000** (paid in the equivalent amount of USDC). Your final prize is the sum of your prizes on every leaderboard you rank on.
 
 * **Part 1**: two leaderboards of $3,500 each ($7,000).
 * **Parts 2 and 3**: three leaderboards of $3,500 each ($10,500 per Part).
