@@ -1,6 +1,6 @@
 ---
 description: >-
-  CrunchDAO & X Alpha offer this first of a series of $10,000 Bounty to build
+  Crunch & X Alpha offer this first of a series of $10,000 Bounty to build
   the most Powerful, Robust and Unbiased AI-Driven VC algorithm.
 icon: lock
 cover: ../../.gitbook/assets/banner (8).webp
@@ -35,7 +35,7 @@ layout:
 
 The evolving landscape of [Venture Capital](https://en.wikipedia.org/wiki/Venture_capital) is marked by the automation of both data and investment funds, including Micro VC and solo general partners. This trend is leading to a comprehensive decentralization within the venture class. Against this backdrop, investors and Limited Partners are increasingly in need of a systematic approach to maximize returns across diverse asset classes.
 
-In response to this need, the CrunchDAO is crunching the data of more than 2 million startups and 28 million founders, in order to discover the hidden patterns and relationships that will fuel the next wave of venture capitalism.
+In response to this need, the Crunch is crunching the data of more than 2 million startups and 28 million founders, in order to discover the hidden patterns and relationships that will fuel the next wave of venture capitalism.
 
 ## Problem Statement
 
@@ -79,7 +79,7 @@ $$
 
 ## Competition Phases and Format
 
-In the first phase, participants are required to submit either a Python notebook (.ipynb) or Python script (.py) file. This file should contain the necessary code to build, load, or update their models trained on the data. The code will be executed by the CrunchDAO on the Out-Of-Sample data. Participants can either submit static models, trained only once on the initial training set, or dynamic models that update or retrain themselves on the unseen data, as explained further in the documentation.
+In the first phase, participants are required to submit either a Python notebook (.ipynb) or Python script (.py) file. This file should contain the necessary code to build, load, or update their models trained on the data. The code will be executed by the Crunch on the Out-Of-Sample data. Participants can either submit static models, trained only once on the initial training set, or dynamic models that update or retrain themselves on the unseen data, as explained further in the documentation.
 
 ## Timeline
 

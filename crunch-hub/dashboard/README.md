@@ -10,7 +10,7 @@ A single place to consolidates the latest news, crunches, and your model's perfo
 
 ### The Event Calendar
 
-To stay informed about upcoming events, CrunchDAO maintains a calendar widget that displays:
+To stay informed about upcoming events, Crunch maintains a calendar widget that displays:
 
 * Your activities
 * Upcoming crunches
@@ -21,7 +21,7 @@ To stay informed about upcoming events, CrunchDAO maintains a calendar widget th
 
 ### The Contribution Graph
 
-Similar to GitHub, it tracks your activity within the CrunchDAO ecosystem.
+Similar to GitHub, it tracks your activity within the Crunch ecosystem.
 
 The deeper the colors, the more invested you are!
 
@@ -33,7 +33,7 @@ The deeper the colors, the more invested you are!
 
 ### The Rewards Graph
 
-Track how much CrunchDAO gave to the community via leaderboard prizes.
+Track how much Crunch gave to the community via leaderboard prizes.
 
 To ensure full transparency regarding the rewards given to the community, all transactions are made on the blockchain and are accessible via the [payouts page](https://hub.crunchdao.com/account/payouts).
 

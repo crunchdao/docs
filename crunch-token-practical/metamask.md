@@ -12,7 +12,7 @@ To install your wallet simply follow the instruction from their [website](https:
 
 ## Interaction
 
-### CrunchDAO Tournament
+### Crunch Tournament
 
 Click on the button `CONNECT WITH METAMASK` available on your [profile](https://tournament.datacrunch.com/profile).
 

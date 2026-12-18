@@ -32,7 +32,7 @@ layout:
 
 ## Overview
 
-DataCrunch uses the quantitative research of the CrunchDAO to manage its systematic market-neutral portfolio. DataCrunch built a dataset covering thousands of publicly traded U.S companies.
+DataCrunch uses the quantitative research of the Crunch to manage its systematic market-neutral portfolio. DataCrunch built a dataset covering thousands of publicly traded U.S companies.
 
 The long-term strategic goal of the fund is capital appreciation by capturing idiosyncratic return at low volatility.
 

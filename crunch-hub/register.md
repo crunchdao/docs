@@ -35,7 +35,7 @@ If the country list does not appear, try again using a VPN.
 After registration, you’ll go through a short onboarding process:
 
 1. Confirm your name and country.
-2. Accept CrunchDAO’s participation rules.
+2. Accept Crunch’s participation rules.
 3. Optionally, add details to your profile (bio, socials, etc.).
 
 <figure><img src="../.gitbook/assets/Complete Your Profile.png" alt=""><figcaption></figcaption></figure>
@@ -48,7 +48,7 @@ Linking your socials makes it easier to log in and helps other Crunchers discove
 
 To prove ownership of your Kaggle profile:
 
-1. First, connect GitHub or Twitter on both CrunchDAO and Kaggle.
+1. First, connect GitHub or Twitter on both Crunch and Kaggle.
 2. Go to your Crunch account page, click Link Kaggle, and enter your Kaggle username.
 
 This step ensures secure verification. You can later disconnect the link(s) from Kaggle if you wish.

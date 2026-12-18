@@ -44,7 +44,7 @@ This competition is focused on forecasting and has two phases. The first is the 
 
 From **May 16, 2023, 05:00 PM CET** to **August 16, 2023, 23:99 PM CET**.
 
-In the first phase, participants are required to submit either a Python notebook (.ipynb) or Python script (.py) file. This file should contain the necessary code to build, load, or update their models trained on the data. The code will be executed by the CrunchDAO platform for every submission, to obtain predictions on unseen data. Participants can either use static models, trained only once on the initial training set, or dynamic models that update or retrain themselves on the unseen data, as explained further in the documentation.
+In the first phase, participants are required to submit either a Python notebook (.ipynb) or Python script (.py) file. This file should contain the necessary code to build, load, or update their models trained on the data. The code will be executed by the Crunch Platform for every submission, to obtain predictions on unseen data. Participants can either use static models, trained only once on the initial training set, or dynamic models that update or retrain themselves on the unseen data, as explained further in the documentation.
 
 ### Out-of-Sample phase - **12 weeks**
 
@@ -59,7 +59,7 @@ In the second phase, also called [Out-of-Sample](https://en.wikipedia.org/wiki/C
 * Participants won't be able to exploit data leaks.
 
 {% hint style="info" %}
-CrunchDAO is acting as a third-party intermediary in this competition and will never communicate the code to the organizer in any way.
+Crunch is acting as a third-party intermediary in this competition and will never communicate the code to the organizer in any way.
 {% endhint %}
 
 ## Evaluation
@@ -68,7 +68,7 @@ CrunchDAO is acting as a third-party intermediary in this competition and will n
 
 The goal of the participant is to rank the target variable for each stock in the Adia Lab investment universe, from the highest to the lowest, at each given date.
 
-This doesn't require estimating the exact target value for each investment; rather, it involves identifying which investments are likely to perform better than others. Participants can obtain this information from the various features (or Xs) describing each investment at each date in the provided dataset. The features' meanings are unknown to both CrunchDAO and the participants to prevent bias and facilitate sharing of the anonymized dataset.
+This doesn't require estimating the exact target value for each investment; rather, it involves identifying which investments are likely to perform better than others. Participants can obtain this information from the various features (or Xs) describing each investment at each date in the provided dataset. The features' meanings are unknown to both Crunch and the participants to prevent bias and facilitate sharing of the anonymized dataset.
 
 ### The scoring metric
 

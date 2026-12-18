@@ -1,6 +1,6 @@
 # API
 
-To automatize your workflow, you will find information that can be pulled from the CrunchDAO Tournament API.
+To automatize your workflow, you will find information that can be pulled from the Crunch Tournament API.
 
 API documentation is available at: [http://api.tournament.crunchdao.com/](https://api.tournament.crunchdao.com/)
 

@@ -6,7 +6,7 @@ description: Data page description
 
 ## Dataset
 
-CrunchDAO provides its data scientist community with free curated, high-quality but obfuscated data. This obfuscation is the only way to allow the community to work on institutional data.
+Crunch provides its data scientist community with free curated, high-quality but obfuscated data. This obfuscation is the only way to allow the community to work on institutional data.
 
 
 

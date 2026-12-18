@@ -8,7 +8,7 @@ description: >-
 
 ## Register
 
-Creating an account on the CrunchDAO platform will allow you to be identified and get access to the competition dataset. Follow the link below to join the competition.
+Creating an account on the Crunch platform will allow you to be identified and get access to the competition dataset. Follow the link below to join the competition.
 
 {% embed url="http://hub.crunchdao.com/signup?ref=doc" %}
 
@@ -25,7 +25,7 @@ All the work you submit remains your exclusive property. The Crunch Foundation g
 
 ### Jupyter Notebook
 
-Notebook users can use the Quickstarters provided by CrunchDAO to quickly experiment with a working solution that users can tinker with.
+Notebook users can use the Quickstarters provided by Crunch to quickly experiment with a working solution that users can tinker with.
 
 #### Setting the Environment
 
@@ -105,7 +105,7 @@ Some model files can also be uploaded along with the notebook, which will be sto
 
 ### Python Script
 
-Script users can use the Quickstarters provided by CrunchDAO to know what the structure should be.
+Script users can use the Quickstarters provided by Crunch to know what the structure should be.
 
 A mandatory main.py is required to have both functions (`train` and `infer`) in order for your code to run properly.
 

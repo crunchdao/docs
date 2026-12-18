@@ -76,7 +76,8 @@ Leaderboard Initialization:
 Out of Sample Evaluation Schedule:
 
 * Models are evaluated on a rolling out of sample basis.
-* Scoring occurs at the end of each calendar quarter, starting with Q1 2026.  \
+* Scoring occurs at the end of each calendar quarter, starting with Q1 2026.
+  \
   The first official scoring date is March 31st, 2026.
 
 ### Possible Use
@@ -117,7 +118,7 @@ This approach ensures that models are evaluated on their ability to generalize r
 
 ## Code Submission
 
-This is a code competition where participants are required to submit their Python code (files or notebooks) directly to the CrunchDAO platform. Your submission should:
+This is a code competition where participants are required to submit their Python code (files or notebooks) directly to the Crunch Platform. Your submission should:
 
 1. Process and analyze the data;
 2. Output a score between `0` and `1` for each time series `id` in the test set, representing the likelihood of a structural break;
@@ -172,7 +173,8 @@ The `DataFrame` has the following structure:
   * `value`: The actual time series value at that timestep;
   * `period`: A binary indicator where `0` represents the period before the boundary point, and `1` represents the period after the boundary point. The structural break occurs at the change in value, but it may take some time (values) to become detectable/apparent.
 
-The `y` variable is a boolean `pandas.Series`, with `id` as index, indicating whether a structural break\
+The `y` variable is a boolean `pandas.Series`, with `id` as index, indicating whether a structural break
+\
 occurred at the boundary point for that time series (`True` if there was a break, `False` otherwise).
 
 The test data will follow the same format. Your code will need to process these time series and generate predictions of the likelihood of a structural break for each unique time series ID.

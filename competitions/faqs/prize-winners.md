@@ -4,7 +4,7 @@
 
 Congratulations on the good ranking! 🎉
 
-Your prize will be transferred to your Solana wallet, which is managed by [Privy.io](https://privy.io/), our authentication provider. You are the only one who can access it, and CrunchDAO will cover all transfer fees when you need to move your prize elsewhere.
+Your prize will be transferred to your Solana wallet, which is managed by [Privy.io](https://privy.io/), our authentication provider. You are the only one who can access it, and Crunch will cover all transfer fees when you need to move your prize elsewhere.
 
 All transactions are now processed through [the Solana network](https://solana.com/). **This is a significant change because wallets are incompatible with the Ethereum network**. We had to leave Ethereum due to its high barriers to entry and high fees.
 
@@ -18,7 +18,7 @@ Refusing to comply is the same as refusing your prize.
 
 ### Managed Wallets
 
-CrunchDAO uses [Privy.io](https://www.privy.io/) to provide users with a wallet that is ready to use. Users can receive prizes in their wallet and transfer them out later when they are ready.
+Crunch uses [Privy.io](https://www.privy.io/) to provide users with a wallet that is ready to use. Users can receive prizes in their wallet and transfer them out later when they are ready.
 
 You manage this wallet [via the Hub](https://hub.crunchdao.com/account/wallet), where you can:
 

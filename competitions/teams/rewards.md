@@ -18,4 +18,4 @@ i.e., in a team of three, each member receives 1/3 of the total reward.
 
 ## Disqualification
 
-If a team is suspected of cheating, CrunchDAO may decide to disqualify it.
+If a team is suspected of cheating, Crunch may decide to disqualify it.

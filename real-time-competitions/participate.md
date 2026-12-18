@@ -8,7 +8,7 @@ description: >-
 
 ## Create your Solana Wallet
 
-Before you can participate in CrunchDAO's real-time competitions, you'll need to set up a Solana wallet. We recommend using the Phantom wallet for its ease of use and robust features.
+Before you can participate in Crunch's real-time competitions, you'll need to set up a Solana wallet. We recommend using the Phantom wallet for its ease of use and robust features.
 
 1. **Download Phantom**\
    Visit the [Phantom's "How to create a new wallet" post](https://phantom.com/learn/guides/how-to-create-a-new-wallet) and download the wallet extension for your browser or mobile app.
