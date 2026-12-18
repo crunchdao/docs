@@ -40,12 +40,12 @@ Each leaderboard is ranked on one combined score.
 ## Timeline
 
 * **Start**: December 21, 2026, 16:00 UTC
-* **Leaderboard refresh**: every week, TBD
+* **Leaderboard refresh**: every Monday at 16:00 UTC, the first on December 28, 2026
 * **Submission deadline**: March 1, 2027, 16:00 UTC
-* **Selection deadline**: TBD
-* **Final evaluation on the test cells**: TBD
+* **Selection deadline**: March 3, 2027, 16:00 UTC
+* **Final evaluation on the test cells**: around March 17, 2027
 
-<figure><img src="../../../.gitbook/assets/timeline-part-1 (1).png" alt="Part 1 on a calendar: start on December 21, 2026, submission deadline on March 1, 2027, final evaluation after it, late submissions until July 15, 2027"><figcaption><p>The dates of Part 1. After the submission deadline, Part 1 stays open for late submissions until the competition ends.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/timeline-part-1 (2).png" alt="Part 1 on a calendar: start on December 21, 2026, submission deadline on March 1, 2027, final evaluation around March 17, 2027, late submissions until July 15, 2027"><figcaption><p>The dates of Part 1. After the submission deadline, Part 1 stays open for late submissions until the competition ends.</p></figcaption></figure>
 
 After the submission deadline of Part 1, you can keep submitting until the end of the competition, on July 15, 2027: **late submissions**. They let you keep improving your model and compare it with the others, for example while you work on the next Parts, but **no prize is awarded** for them.
 
@@ -77,7 +77,7 @@ Each well is divided into three kinds of regions. Validation and test regions ar
 
 <figure><img src="../../../.gitbook/assets/regions.png" alt="The regions of one well: training, a validation column and a test column, with every cell at its center and the cells left out in gray"><figcaption><p>The regions of one well, with every cell at its center. The gray cells are left out, most of them beyond the dashed circle.</p></figcaption></figure>
 
-A cell belongs to the region its center falls in, so the crop of a training cell near a column can overlap a hidden region. There, the hidden channels are set to **0**, and a `visible` mask tells you which pixels are released.
+A cell belongs to the region its center falls in, so the crop of a training cell near a column can overlap a hidden region. The hidden channels are set to **0** there, and on every pixel of a cell to predict, even where it sticks out of its column. A `visible` mask tells you which pixels are released.
 
 ### Dataset sizes
 
@@ -173,7 +173,7 @@ where $$\hat{e}_i$$ and $$e_i$$ are the embeddings of the predicted and real cro
 
 #### Handcrafted features
 
-Biologists describe lipid droplets and mitochondria with measurements: how many droplets a cell holds and how large they are, how much of the cell the mitochondria cover, whether they are long or fragmented, how branched they are. The scoring code measures **23 of them** on each cell: 9 on BODIPY and 14 on MitoTracker. It finds the droplets and the mitochondria with [ilastik](https://www.ilastik.org/) pixel classifiers trained by the Eric and Wendy Schmidt Center (EWSC) at the Broad Institute.
+Biologists describe lipid droplets and mitochondria with measurements: how many droplets a cell holds and how large they are, how much of the cell the mitochondria cover, whether they are long or fragmented, how branched they are. The scoring code measures **23 of them** on each cell: 9 on BODIPY and 14 on MitoTracker. It finds the droplets and the mitochondria with [ilastik](https://www.ilastik.org/) pixel classifiers trained by the Eric and Wendy Schmidt Center at the Broad Institute.
 
 Each feature is standardized, so that every feature counts equally: a logarithm first for the skewed ones, then its median over reference cells is subtracted and the result divided by its spread, and clipped to \[-8, 8]. $$S_\text{features}$$ is then the cosine between the features of your predicted cell and those of the real cell, for each channel. A few real cells have no measurable feature in a channel: they are left out of this average.
 
@@ -216,7 +216,7 @@ The cytoplasm is the cell without its nucleus. Droplets and mitochondria are tho
 
 Your submission includes the DINOv2 embeddings and the handcrafted features of your predicted cells (see [Output](crunch-1.md#output)). You can compute them from your predicted crops, or predict them directly with a dedicated model.
 
-The quickstarter does the first, with the [competition's package](crunch-1.md#python-package). This only needs your predicted BODIPY and MitoTracker, and the cell and nucleus masks.
+The U-Net quickstarter does the first, with the [competition's package](crunch-1.md#python-package). This only needs your predicted BODIPY and MitoTracker, and the cell and nucleus masks.
 
 ### Public and private leaderboards
 
@@ -224,19 +224,19 @@ The quickstarter does the first, with the [competition's package](crunch-1.md#py
 * After the submission deadline, the **test** cells are scored once: code submissions are re-run on them, and for prediction submissions the test cells of the file are scored. The private leaderboards decide the final ranking.
 * **Only the run you select is evaluated on the test cells**, whether it comes from code or from predictions ([why a run, and not a submission?](https://docs.crunchdao.com/competitions/participate#why-a-run-and-not-a-submission)). One run counts for both leaderboards. [Select it](https://docs.crunchdao.com/competitions/participate#select) before the selection deadline; if you do not, your last successful run is used.
 * Selecting a run does not change the public leaderboards: they show your best scores, not those of the run you selected.
-* On each leaderboard, only scores better than the baseline are eligible for a prize: the U-Net of the quickstarter, with its default parameters (validation scores: TBD). You can win a prize on both leaderboards.
+* On each leaderboard, only scores better than the baseline are eligible for a prize: the U-Net quickstarter, with its default parameters (validation scores: pixel 0.554, embedding 0.590). You can win a prize on both leaderboards.
 
 ## Python package
 
-[`crunch-broad-liver-1`](https://github.com/crunchdao/crunch-broad-liver-1) is a small Python package with the code that is the same for everyone. Using it is optional, and the quickstarter already does.
+[`crunch-broad-liver-1`](https://github.com/crunchdao/crunch-broad-liver-1) is a small Python package with the code that is the same for everyone. Using it is optional, and the quickstarters already do.
 
-| To                                                       | Use                                                                                                                                                                   |
-| -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Compute the DINOv2 embeddings of your predictions        | [`DinoEmbedder`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/embedding.py)                                                     |
-| Measure their handcrafted features, with the EWSC's code | [`FeatureExtractor`](https://github.com/crunchdao/crunch-broad-liver-1/tree/master/crunch_broad_liver_1/feature_extraction), or `FeatureExtractorPool` for many cells |
-| Write the three prediction files                         | [`PredictionFilesWriter`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/_prediction.py)                                          |
-| Score your predictions on training cells                 | [`LocalScorer`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/scoring.py)                                                        |
-| Type your functions                                      | [`Cell`, `TrainingCell`, `CellDataset`, `PredictionWriter`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/_interface.py)         |
+| To                                                                 | Use                                                                                                                                                                   |
+| ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Compute the DINOv2 embeddings of your predictions                  | [`DinoEmbedder`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/embedding.py)                                                     |
+| Measure their handcrafted features, with the Schmidt Center's code | [`FeatureExtractor`](https://github.com/crunchdao/crunch-broad-liver-1/tree/master/crunch_broad_liver_1/feature_extraction), or `FeatureExtractorPool` for many cells |
+| Write the three prediction files                                   | [`PredictionFilesWriter`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/_prediction.py)                                          |
+| Score your predictions on training cells                           | [`LocalScorer`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/scoring.py)                                                        |
+| Type your functions                                                | [`Cell`, `TrainingCell`, `CellDataset`, `PredictionWriter`](https://github.com/crunchdao/crunch-broad-liver-1/blob/master/crunch_broad_liver_1/_interface.py)         |
 
 ```bash
 pip install crunch-broad-liver-1
@@ -415,7 +415,7 @@ LOCAL_TEST_PERCENT = 0.1  # 10% of the training cells, only used by crunch_tools
 * `infer()` predicts them instead of the cells to infer.
 * With 0, or without the variable, `infer()` predicts the cells to infer, as in the cloud.
 
-`LocalScorer` then [scores these predictions](https://github.com/crunchdao/crunch-broad-liver-1#score-it-locally) with the metrics of both leaderboards. The quickstarter shows how, and compares them with the average cell of each condition.
+`LocalScorer` then [scores these predictions](https://github.com/crunchdao/crunch-broad-liver-1#score-it-locally) with the metrics of both leaderboards. The quickstarters show how.
 
 ### Option 2: Predictions
 
@@ -457,7 +457,7 @@ Every submission must include a `Method description.md` file with three sections
 2. **Rationale**: why you chose this approach.
 3. **Data and Resources Used**: the datasets, pretrained models and other resources you used.
 
-Notebook users write it in a Markdown cell of the notebook, as shown at the end of the quickstarter. In a script submission, the file is next to `main.py`. For a prediction submission, it is a file in the `prediction/` directory, next to the three prediction files. It must be provided with the submission: changing it later means submitting again. The EWSC at Broad reviews every method description at the end of the competition.
+Notebook users write it in a Markdown cell of the notebook, as shown at the end of each quickstarter. In a script submission, the file is next to `main.py`. For a prediction submission, it is a file in the `prediction/` directory, next to the three prediction files. It must be provided with the submission: changing it later means submitting again. The Schmidt Center reviews every method description at the end of the competition.
 
 ## Methodology Suggestions
 
@@ -478,13 +478,13 @@ For example, to use larger crops. `dataset.wells_directory` is where the wells f
 
 <table><thead><tr><th width="121">Image</th><th width="160">Type</th><th>Content</th></tr></thead><tbody><tr><td><code>image</code></td><td>uint16 [H, W, 5]</td><td>Hoechst, Phalloidin/WGA, brightfield, BODIPY, MitoTracker</td></tr><tr><td><code>labels</code></td><td>uint32 [H, W, 2]</td><td>the number of the cell at each pixel, then the number of its nucleus (0 for none)</td></tr><tr><td><code>visible</code></td><td>uint8 [H, W]</td><td>1 where BODIPY and MitoTracker are released</td></tr></tbody></table>
 
-* BODIPY and MitoTracker are 0 outside the training regions, and every pixel far from all the cells is 0.
+* BODIPY and MitoTracker are 0 outside the training regions and on the cells to predict, and every pixel far from all the cells is 0.
 * The description of each image says which one it is: `{"plate": "normoxia", "well": "r01c02", "kind": "image"}`.
 * In `cells.csv`, `file` is the wells file of the cell, `y` and `x` the position of its center in the well image, in pixels, and `label` its number in `labels`.
 * Reading them with `tifffile` needs the `imagecodecs` package. The [competition's package](crunch-1.md#python-package) installs it.
 * Rows of the `.npy` files in `embeddings/` follow the order of `cells.csv`.
 
-The quickstarter cuts a crop from a wells file by hand. A few things to know:
+The U-Net quickstarter cuts a crop from a wells file by hand. A few things to know:
 
 * Your prediction must stay 256 × 256.
 * With `DataLoader` workers, open the file in each worker.
@@ -521,7 +521,7 @@ Yes, as separate submissions. Only the one you select is evaluated on the test c
 
 <summary>Why do training targets contain zeros?</summary>
 
-A training cell near a validation or test region has part of its crop inside that region, where the hidden channels are not released. Those pixels are set to 0 and marked `False` in `visible`. Leave them out of your loss.
+A training cell near a validation or test region has part of its crop inside that region, or over a cell to predict, where the hidden channels are not released. Those pixels are set to 0 and marked `False` in `visible`. Leave them out of your loss.
 
 </details>
 
@@ -543,7 +543,7 @@ Yes, if they are publicly available, you have the right to use them, and you cit
 
 [^1]: An image taken with ordinary light passing through the cells, without any dye. It shows their overall shape.
 
-[^2]: Adding fatty acids to the culture overloads the cells with fat, like the liver cells of a person with metabolic liver disease
+[^2]: Adding fatty acids to the culture overloads the cells with fat, like the liver cells of a person with metabolic liver disease.
 
 [^3]: Done by deep learning models: <a href="https://github.com/MouseLand/cellpose" target="_blank">Cellpose</a> for the cells and <a href="https://github.com/stardist/stardist" target="_blank">StarDist</a> for the nuclei. See <a href="https://en.wikipedia.org/wiki/Image_segmentation" target="_blank">image segmentation</a> on Wikipedia.
 

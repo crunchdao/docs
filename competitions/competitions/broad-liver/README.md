@@ -9,9 +9,9 @@ coverY: 0
 
 # Metabolic Liver Disease ML Competition
 
-Organized by the [Eric and Wendy Schmidt Center](https://www.ericandwendyschmidtcenter.org/ml-competitions/metabolic-liver-disease-machine-learning-competition) (EWSC), the Novo Nordisk Foundation Center for Genomic Mechanisms of Disease, the Broad Diabetes Initiative, and Massachusetts General Hospital. Hosted by CrunchDAO.
+Organized by the [Eric and Wendy Schmidt Center](https://www.ericandwendyschmidtcenter.org/ml-competitions/metabolic-liver-disease-machine-learning-competition), Diabetes Initiative, the Novo Nordisk Foundation Center for Genomic Mechanisms of Disease at the Broad Institute and Massachusetts General Hospital. Hosted by CrunchDAO.
 
-Metabolic liver disease starts when liver cells store too much fat. Over time, the fat damages the cells and can scar the liver, and treatment options are still limited. Researchers still know little about which genes protect liver cells from this damage, and these genes could lead to new drug targets. To find them, scientists at the Broad Institute of MIT and Harvard grew human liver cells in the lab and photographed every cell under a microscope: in normal conditions, with extra fat, with low oxygen, or both. In some of these experiments, they also turned down one gene in each cell, to see what changes.
+Metabolic liver disease starts when liver cells store too much fat. Over time, the fat damages the cells and can scar the liver, and treatment options are still limited. Researchers still know little about which genes protect liver cells from this damage, and these genes could lead to new drug targets. To find them, scientists at the Broad Institute grew human liver cells in the lab and photographed every cell under a microscope: in normal conditions, with extra fat, with low oxygen, or both. In some of these experiments, they also turned down one gene in each cell, to see what changes.
 
 In this competition, you train machine learning models on these images. You first predict what the fat droplets and the mitochondria of a cell look like from other images of the same cell. Later tasks ask you to predict how they look when a gene is turned down, again from other images of the same cell, including for genes the model has never seen, to generate images of cells, and to propose candidate genes to test in the lab. The top proposals will be tested in a real experiment.
 
@@ -86,7 +86,7 @@ Each Part has its own dates, and some of them overlap. The competition runs from
 | Part 3 | April 1, 2027     | June 1, 2027  | 2 months   |
 | Part 4 | April 13, 2027    | July 15, 2027 | 3 months   |
 
-<figure><img src="../../../.gitbook/assets/timeline (1).png" alt="The four Parts of the competition on a calendar, from December 2026 to July 2027, each followed by late submissions until July 15, 2027"><figcaption><p>The four Parts of the competition. After its submission deadline, each Part stays open for late submissions until the competition ends.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/timeline (2).png" alt="The four Parts of the competition on a calendar, from December 2026 to July 2027, each followed by late submissions until July 15, 2027"><figcaption><p>The four Parts of the competition. After its submission deadline, each Part stays open for late submissions until the competition ends.</p></figcaption></figure>
 
 After the submission deadline of a Part, you can keep submitting to it until the end of the competition, on July 15, 2027: **late submissions**. They let you keep improving your model and compare it with the others, for example while you work on the next Parts, but **no prize is awarded** for them.
 
@@ -110,7 +110,7 @@ A well is named after its position: `r06c09` is the well in row 6, column 9. The
 * The **public leaderboard** is computed on a validation set and refreshed every week.
 * The **private leaderboard** is computed once, on a separate test set, after the end of the Part. It decides the final ranking.
 * Only scores better than the baseline are eligible for prizes. Each Part page says what its baseline is.
-* Every submission must include a **method description**. The EWSC at Broad reviews them. If yours does not really describe your method (placeholder text, for example), you are notified and have one week to submit again with a better one; otherwise, your submission may be disqualified.
+* Every submission must include a **method description**. The Schmidt Center reviews them. If yours does not really describe your method (placeholder text, for example), you are notified and have one week to submit again with a better one; otherwise, your submission may be disqualified.
 
 ## Prizes
 
