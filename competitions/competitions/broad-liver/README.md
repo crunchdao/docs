@@ -2,7 +2,6 @@
 description: >-
   Predict, generate and steer the phenotype of liver cells under metabolic
   stress, from optical pooled screening images.
-hidden: true
 cover: ../../../.gitbook/assets/banner (4) (1).webp
 coverY: 0
 ---
@@ -110,7 +109,7 @@ A well is named after its position: `r06c09` is the well in row 6, column 9. The
 * The **public leaderboard** is computed on a validation set and refreshed every week.
 * The **private leaderboard** is computed once, on a separate test set, after the end of the Part. It decides the final ranking.
 * Only scores better than the baseline are eligible for prizes. Each Part page says what its baseline is.
-* Every submission must include a **method description**. The Schmidt Center reviews them. If yours does not really describe your method (placeholder text, for example), you are notified and have one week to submit again with a better one; otherwise, your submission may be disqualified.
+* Every submission must include a **method description**. The Schmidt Center reviews them. If yours does not really describe your method (placeholder text, for example), your submission may be disqualified.
 
 ## Prizes
 

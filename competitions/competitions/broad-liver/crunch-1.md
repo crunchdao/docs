@@ -220,11 +220,11 @@ The U-Net quickstarter does the first, with the [competition's package](crunch-1
 
 ### Public and private leaderboards
 
-* During the competition, submissions are scored on the **validation** cells, and the public leaderboards are refreshed every week. If you submitted predictions, only the validation cells of your file are scored.
+* During the competition, submissions are scored on the **validation** cells, and the public leaderboards are refreshed every week: your scores appear at the next refresh, not when your run ends. If you submitted predictions, only the validation cells of your file are scored.
 * After the submission deadline, the **test** cells are scored once: code submissions are re-run on them, and for prediction submissions the test cells of the file are scored. The private leaderboards decide the final ranking.
 * **Only the run you select is evaluated on the test cells**, whether it comes from code or from predictions ([why a run, and not a submission?](https://docs.crunchdao.com/competitions/participate#why-a-run-and-not-a-submission)). One run counts for both leaderboards. [Select it](https://docs.crunchdao.com/competitions/participate#select) before the selection deadline; if you do not, your last successful run is used.
 * Selecting a run does not change the public leaderboards: they show your best scores, not those of the run you selected.
-* On each leaderboard, only scores better than the baseline are eligible for a prize: the U-Net quickstarter, with its default parameters (validation scores: pixel 0.554, embedding 0.590). You can win a prize on both leaderboards.
+* On each leaderboard, only scores better than the baseline are eligible for a prize: the U-Net quickstarter, with its default parameters. You can win a prize on both leaderboards.
 
 ## Python package
 
@@ -341,7 +341,7 @@ def infer(
 Good to know:
 
 * `prediction_writer.write()` saves each cell to disk immediately, so memory use stays flat however many cells there are. It sets the pixels outside the cell to 0, and writes the [three files](crunch-1.md#output) once `infer()` returns.
-* Write **every cell exactly once**: writing a cell twice, or a cell that is not in the dataset, raises an error at once, and a missing cell raises an error at the end.
+* Write **every cell exactly once**: writing a cell twice, or a cell that is not in the dataset, raises an error at once. A missing cell is reported at the end: the files are written without it, and the platform refuses them.
 * `image` is either in counts / 65,535 (decimal numbers, like `target`) or in raw counts (`uint16`).
 * NumPy arrays and PyTorch tensors both work.
 
@@ -368,7 +368,7 @@ The workers (`num_workers`) only work on Linux (the cloud, Colab and Kaggle incl
 
 You can train on your own machine and submit the weights with your code: upload them in the `resources/` directory with your notebook, and make `train()` do nothing. Your functions receive this directory as `model_directory_path`.
 
-A model trained on the `small` data is likely not good enough: when you create the run, set **Force first train?** to _Yes_ to train it again on the full data.
+If these weights come from the `small` data, they are likely not good enough. Keep `train()` able to train instead, and set **Force first train?** to _Yes_ when you create the run: the cloud then trains your model again on the full data before `infer()`.
 
 #### Embeddings and features
 
@@ -393,7 +393,9 @@ def infer(
         # used here, not by the processes of the pool
         embedder = DinoEmbedder(dino_directory_path, device="cuda")
 
-        ...  # predict the images of several cells
+        images = ...  # uint16 [N, 2, 256, 256]: the predicted BODIPY and MitoTracker of N cells, in raw counts
+        cell_masks = ...  # bool [N, 256, 256]: their `cell.cell_mask`
+        nucleus_masks = ...  # bool [N, 256, 256]: their `cell.nucleus_mask`
         embeddings = embedder.embed_targets(images, cell_masks)  # [N, 2, 384]
         features = feature_extractor.measure(images, cell_masks, nucleus_masks)  # [N, 23]
 ```
@@ -437,7 +439,7 @@ with PredictionFilesWriter("prediction", infer_dataset) as prediction_writer:
         prediction_writer.write(cell.cell_id, image, embedding, features)
 ```
 
-If you already have `train()` and `infer()`, `crunch_tools.test()` writes the same files for you, with `LOCAL_TEST_PERCENT = 0`.
+If you already have `train()` and `infer()`, `crunch_tools.test()` writes the same files for you, with `LOCAL_TEST_PERCENT = 0`. Every local test writes to `prediction/` again: once your files are ready, do not run another test before you send them.
 
 You can also [write them without the package](https://github.com/crunchdao/crunch-broad-liver-1#want-to-do-it-manually), as long as they follow the [format](crunch-1.md#output).
 
