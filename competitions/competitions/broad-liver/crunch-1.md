@@ -254,6 +254,8 @@ There are two ways to submit. Both need a [method description](crunch-1.md#metho
 
 Either way, the prediction files must not exceed **12 GiB** in total. This replaces the [general limit](https://docs.crunchdao.com/competitions/participate/resources-limit) of 5 GB.
 
+You can make at most **5 submissions per day** (UTC days) and at most **10 successful submissions per week**. A week is the time between two leaderboard refreshes, from Monday 16:00 UTC to the next Monday 16:00 UTC. Failed submissions do not count toward the weekly limit; once you reach it, you can submit again the next week.
+
 New to the platform? [The documentation](https://docs.crunchdao.com/competitions/participate) explains every step: registering, setting up a notebook or a script, testing, submitting and running in the cloud. Start from the [page of the competition](https://hub.crunchdao.com/competitions/broad-liver-1), where you also accept the [rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules).
 
 ### Output
