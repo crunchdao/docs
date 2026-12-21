@@ -8,18 +8,18 @@ coverY: 0
 
 # Metabolic Liver Disease ML Competition
 
-Organized by the [Eric and Wendy Schmidt Center](https://www.ericandwendyschmidtcenter.org/ml-competitions/metabolic-liver-disease-machine-learning-competition), Diabetes Initiative, the Novo Nordisk Foundation Center for Genomic Mechanisms of Disease at the Broad Institute and Massachusetts General Hospital. Hosted by Crunch.
+Organized by the [Eric and Wendy Schmidt Center](https://www.ericandwendyschmidtcenter.org/ml-competitions/metabolic-liver-disease-machine-learning-competition), the Diabetes Initiative, the Novo Nordisk Foundation Center for Genomic Mechanisms of Disease at the Broad Institute and Massachusetts General Hospital. Hosted by Crunch.
 
-Metabolic liver disease starts when liver cells store too much fat. Over time, the fat damages the cells and can scar the liver, and treatment options are still limited. Researchers still know little about which genes protect liver cells from this damage, and these genes could lead to new drug targets. To find them, scientists at the Broad Institute grew human liver cells in the lab and photographed every cell under a microscope: in normal conditions, with extra fat, with low oxygen, or both. In some of these experiments, they also turned down one gene in each cell, to see what changes.
+Metabolic liver disease starts when liver cells store too much fat. Over time, the fat damages the cells and can scar the liver. Treatment options are limited, and researchers know little about which genes protect liver cells from damage. These genes could lead to new drug targets. To find them, scientists at the Broad Institute grew human liver cells in the lab and imaged every cell under a microscope: in normal conditions, with extra fat, with low oxygen, or both. In some of these experiments, they also turned down one gene in each cell, to see what changes.
 
-In this competition, you train machine learning models on these images. You first predict what the fat droplets and the mitochondria of a cell look like from other images of the same cell. Later tasks ask you to predict how they look when a gene is turned down, again from other images of the same cell, including for genes the model has never seen, to generate images of cells, and to propose candidate genes to test in the lab. The top proposals will be tested in a real experiment.
+In this competition, you train machine learning models on these images. You first predict what the fat droplets and the mitochondria of a cell look like from other image channels of the same cell. Later tasks ask you to predict how they look when a gene is turned down, again from other images of the same cell, including for genes the model has never seen, to generate all image channels of cells, and to propose candidate genes to test in the lab. The top proposals will be tested in a new laboratory experiment.
 
-You do not need a biology background.
+You do not need a biology background to participate.
 
 {% hint style="info" %}
 **At a glance**
 
-* The competition has **four Parts**, each with its own dates, from December 2026 to July 2027.
+* The competition has **four Parts**, each with its own due dates, from December 2026 to July 2027.
 * Each Part has **its own leaderboards**, refreshed every week, and its own prizes.
 * You can submit **code** (a notebook or a script, re-run on the private test set at the end) or **predictions** (a file you computed yourself).
 {% endhint %}
@@ -30,9 +30,9 @@ You do not need a biology background.
 
 [Hepatocytes](https://en.wikipedia.org/wiki/Hepatocyte) are the main cells of the liver. They make bile, process sugars, proteins and fats, clean the blood and produce blood proteins. In a healthy liver, they keep the body's energy in balance by controlling how fats (lipids) are made, moved and broken down.
 
-Under long-term metabolic stress, hepatocytes store too much fat. The fat becomes toxic to the cell, injures it, and disrupts the whole liver. Fat build-up in the liver linked to metabolic risk factors, such as obesity or type 2 diabetes, is called [metabolic dysfunction-associated steatotic liver disease](https://en.wikipedia.org/wiki/Metabolic_dysfunction-associated_steatotic_liver_disease) (MASLD). Its severe, inflamed form, metabolic dysfunction-associated steatohepatitis (MASH), is a major health burden. Only two drugs are approved, and only for patients with moderate to advanced liver scarring.
+Under long-term metabolic stress, hepatocytes store too much fat. The fat becomes toxic to the cell, injures it, and disrupts the liver. Fat build-up in the liver linked to metabolic risk factors, such as obesity or type 2 diabetes, is called [metabolic dysfunction-associated steatotic liver disease](https://en.wikipedia.org/wiki/Metabolic_dysfunction-associated_steatotic_liver_disease) (MASLD). Its severe, inflamed form, metabolic dysfunction-associated steatohepatitis (MASH), is a major health burden. Only two drugs are approved, and only for patients with moderate to advanced liver scarring.
 
-Fat inside hepatocytes damages their [mitochondria](https://en.wikipedia.org/wiki/Mitochondrion), the power plants of the cell, and the tissue around them. Finding the genes that control how hepatocytes handle fat and stay healthy is an urgent goal.
+Fat inside hepatocytes damages their [mitochondria](https://en.wikipedia.org/wiki/Mitochondrion), the power plants of the cell, and the tissue around them. Finding the genes that control how hepatocytes handle fat and stay healthy is an urgent unmet need.
 
 ### Why it matters
 
@@ -45,8 +45,8 @@ The genes and gene combinations that protect hepatocytes, or reduce their fat un
 
 The experiment combines two techniques:
 
-* **Turning genes down.** With [CRISPR interference](https://en.wikipedia.org/wiki/CRISPR_interference) (CRISPRi), a [guide RNA](https://en.wikipedia.org/wiki/Guide_RNA) turns down one gene: the cell makes much less of what the gene codes for, but usually not none at all. In a _pooled_ CRISPR screen, a pool of delivery vectors carrying many different guide RNAs turns down different genes in different cells at once[^1]. The targeted genes are involved in fat transport and breakdown, sugar metabolism and energy production.
-* **Photographing every cell.** The cells are imaged in [brightfield](https://en.wikipedia.org/wiki/Bright-field_microscopy), which shows their overall shape, and under a [fluorescence microscope](https://en.wikipedia.org/wiki/Fluorescence_microscope), which shows the cell structures labeled with four fluorescent dyes.
+* **Turning genes down.** With [CRISPR interference](https://en.wikipedia.org/wiki/CRISPR_interference) (CRISPRi), a [guide RNA](https://en.wikipedia.org/wiki/Guide_RNA) turns down one gene: the cell makes much less of what the gene codes for, but usually not none at all. In a _pooled_ CRISPR screen, a pool of delivery vectors carrying many different guide RNAs turns down different genes in different cells at once[^1].
+* **Imaging every cell.** The cells are imaged in [brightfield](https://en.wikipedia.org/wiki/Bright-field_microscopy), which shows their overall shape, and under a [fluorescence microscope](https://en.wikipedia.org/wiki/Fluorescence_microscope), which shows the cell structures labeled with four fluorescent dyes.
 
 A pooled CRISPR screen that combines imaging (to see the effect of turning down a gene) and _in situ_ sequencing (to read which guide RNA each cell received) is called an _optical pooled screen_ (OPS).
 
@@ -85,21 +85,21 @@ Each Part has its own dates, and some of them overlap. The competition runs from
 | Part 3 | April 1, 2027     | June 1, 2027  | 2 months   |
 | Part 4 | April 13, 2027    | July 15, 2027 | 3 months   |
 
+Leaderboards are refreshed every week, at a time given on each Part page.
+
 <figure><img src="../../../.gitbook/assets/timeline (2).png" alt="The four Parts of the competition on a calendar, from December 2026 to July 2027, each followed by late submissions until July 15, 2027"><figcaption><p>The four Parts of the competition. After its submission deadline, each Part stays open for late submissions until the competition ends.</p></figcaption></figure>
 
 After the submission deadline of a Part, you can keep submitting to it until the end of the competition, on July 15, 2027: **late submissions**. They let you keep improving your model and compare it with the others, for example while you work on the next Parts, but **no prize is awarded** for them.
 
-Leaderboards are refreshed every week, at a time given on each Part page.
-
 ## The Data
 
-This section explains how the images were made. Each Part page details its own data.
+This section explains how the images were taken. Each Part page details its own data.
 
 ### Plates, wells and images
 
 The cells grow in a [plate](https://en.wikipedia.org/wiki/Microplate): a tray of small identical cups called **wells**, in rows and columns. Each well is a separate mini dish holding thousands of cells, so a plate runs many small experiments side by side. All the cells of a well grow in the same condition: for example, every cell of one well is exposed to fatty acids, and every cell of the next one is not.
 
-A well is named after its position: `r06c09` is the well in row 6, column 9. The microscope photographs each well as many tiles, which are stitched into one large image per channel.
+A well is named after its position: `r06c09` is the well in row 6, column 9. The microscope images each well as many tiles, which are stitched into one large image per channel.
 
 <figure><img src="../../../.gitbook/assets/plate-well.png" alt="A plate, one of its wells with its cells, and a field of view inside the well"><figcaption><p>From a plate to one of its wells, then to a small field of view inside that well.</p></figcaption></figure>
 
@@ -137,9 +137,11 @@ Each Part page describes its leaderboards.
 
 ## External Resources
 
-You may use external resources, such as other imaging datasets, gene ontologies, or pretrained models and embeddings, if they are publicly available, you have the right to use them, and you cite each of them with its source in your method description. A submission that uses a dataset or a model without citing it is not eligible for a prize.
+You may use external resources, such as other imaging datasets, gene ontologies, or pretrained models and embeddings, if you have the right to use them, and you cite each of them with its source in your method description. A submission that uses a dataset or a model without citing it is not eligible for a prize.
 
-Open-source code must meet the license conditions of the [competition rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules) (section 6.3).
+Open-source code must meet the license conditions of the [competition rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules) (section 5.3).
+
+Until the Schmidt Center has published its research paper on the competition, do not share or publish your code, methods or results anywhere: not on the forum, nor in a paper, a preprint, a public repository, a blog or on social media (section 5.8 of the [competition rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules)).
 
 When in doubt about a dataset or a model, ask on the [forum](https://forum.crunchdao.com/) or [Discord](https://discord.crunchdao.com/) before using it.
 

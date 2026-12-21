@@ -23,6 +23,7 @@
 * [Competitions](competitions/competitions/README.md)
   * [Metabolic Liver Disease ML Competition](competitions/competitions/broad-liver/README.md)
     * [Crunch 1 – Predicting held-out fluorescent channels](competitions/competitions/broad-liver/crunch-1.md)
+    * [Full Specifications](competitions/competitions/broad-liver/full-specifications.md)
   * [ADIA Lab Structural Break Challenge: Real Time Edition](competitions/competitions/structural-break-real-time.md)
   * [DataCrunch Equity Market Neutral #2](competitions/competitions/datacrunch-2/README.md)
     * [From Dataset #1 to Dataset #2](competitions/competitions/datacrunch-2/from-dataset-1-to-dataset-2.md)

@@ -10,13 +10,13 @@ coverY: 0
 
 ## Overview
 
-Only a few fluorescent stains can be imaged together before their colors overlap, and every extra channel adds imaging time and cost. If some channels could be predicted from the others, they could be freed for new stains in future screens: more information for the same cost.
+Only a few fluorescent stains can be imaged together before their spectra overlap, and every extra channel adds imaging time and cost. If some channels could be predicted from the others, they could be freed for new stains in future screens: more information for the same cost.
 
-In this Part, the four fluorescent channels and a brightfield image were taken everywhere, but we **hide the lipid (BODIPY) and mitochondria (MitoTracker) channels** of the cells in the validation and test regions. For each of these cells, you predict the two hidden channels from its **nucleus (Hoechst)** and **actin/membrane (Phalloidin/WGA)** channels, its **brightfield** image[^1], and its **condition**.
+In this Part, the four fluorescent channels and a brightfield image were taken everywhere, but we **held out the lipid (BODIPY) and mitochondria (MitoTracker) channels** of the cells in the validation and test regions. For each of these cells, you predict the two held-out channels from its **nucleus (Hoechst)** and **actin/membrane (Phalloidin/WGA)** channels, its **brightfield** image[^1], and its **condition**.
 
 ## Problem Statement
 
-For every cell to predict, you receive a crop of its three observed images, and you predict a crop of its two hidden channels:
+For every cell to predict, you receive a crop of its three observed channels, and you predict a crop of its two held-out channels:
 
 | Image                  | Shows                        | Role        |
 | ---------------------- | ---------------------------- | ----------- |
@@ -28,7 +28,7 @@ For every cell to predict, you receive a crop of its three observed images, and 
 
 The cells are Hep3B, a human liver cell line. They grow on two plates, one in normal oxygen (**normoxia**) and one in low oxygen (**hypoxia**), and on each plate at three levels of [**free fatty acids** (FFA)](#user-content-fn-2)[^2]: none (**baseline**), a low dose and a high dose. That makes six conditions. Each well holds a single condition, and the condition of every cell is given. No gene is turned down in this Part.
 
-The data holds **740,828 cells** from 108 wells (54 per plate).
+The data holds **721,869 cells** from 108 wells (54 per plate).
 
 Your predictions are compared to the real cells on two leaderboards:
 
@@ -63,7 +63,8 @@ Some cells are left out of the data:
 
 * cells larger than their crop (more than 5% of the cell falls outside it);
 * cells whose nucleus does not fit entirely in their crop;
-* cells more than 2.7 mm from the center of the well image.
+* cells more than 2.7 mm from the center of the well image;
+* cells that cross the border between the training region and a validation or test column (see below).
 
 <figure><img src="../../../.gitbook/assets/cell-crop.png" alt="The four channels, the masks and a composite of one FFA cell"><figcaption><p>One training cell exposed to free fatty acids; the dashed line is its cell mask. Hoechst and Phalloidin/WGA are given for every cell; the two channels to predict are hidden for the cells to infer. The brightfield image is not shown.</p></figcaption></figure>
 
@@ -77,13 +78,13 @@ Each well is divided into three kinds of regions. Validation and test regions ar
 
 <figure><img src="../../../.gitbook/assets/regions.png" alt="The regions of one well: training, a validation column and a test column, with every cell at its center and the cells left out in gray"><figcaption><p>The regions of one well, with every cell at its center. The gray cells are left out, most of them beyond the dashed circle.</p></figcaption></figure>
 
-A cell belongs to the region its center falls in, so the crop of a training cell near a column can overlap a hidden region. The hidden channels are set to **0** there, and on every pixel of a cell to predict, even where it sticks out of its column. A `visible` mask tells you which pixels are released.
+Cells that cross the border between two regions were removed, so every cell lies entirely in one region. The crop of a training cell near a column can still overlap a hidden region: the hidden channels are set to **0** there, and on every pixel of a cell to predict. A `visible` mask tells you which pixels are released.
 
 ### Dataset sizes
 
 The data comes in three sizes. The directories and files are the same in all of them: only the number of wells files and cells changes.
 
-<table><thead><tr><th width="140">Size</th><th>Colab Small</th><th>Colab Large</th><th>Local Large</th></tr></thead><tbody><tr><td>Name in the commands</td><td><code>small</code></td><td><code>default</code></td><td><code>large</code></td></tr><tr><td>Wells files</td><td>1: 6 wells, one per condition</td><td>18: all 108 wells</td><td>18: all 108 wells</td></tr><tr><td>Training cells</td><td>33,102</td><td>587,702</td><td>587,702</td></tr><tr><td>Cells to infer</td><td>The validation cells of these 6 wells: 2,656</td><td>All the validation cells: 78,504</td><td>All the validation <strong>and test</strong> cells: 153,126</td></tr><tr><td>Download</td><td>~6 GB</td><td>~110 GB</td><td>~110 GB</td></tr><tr><td>Use it to</td><td>Get started in a notebook</td><td>Develop a code submission</td><td>Submit predictions computed on your own machine</td></tr></tbody></table>
+<table><thead><tr><th width="140">Size</th><th>Colab Small</th><th>Colab Large</th><th>Local Large</th></tr></thead><tbody><tr><td>Name in the commands</td><td><code>small</code></td><td><code>default</code></td><td><code>large</code></td></tr><tr><td>Wells files</td><td>1: 6 wells, one per condition</td><td>18: all 108 wells</td><td>18: all 108 wells</td></tr><tr><td>Training cells</td><td>32,710</td><td>578,262</td><td>578,262</td></tr><tr><td>Cells to infer</td><td>The validation cells of these 6 wells: 2,457</td><td>All the validation cells: 73,608</td><td>All the validation <strong>and test</strong> cells: 143,607</td></tr><tr><td>Download</td><td>~6 GB</td><td>~110 GB</td><td>~110 GB</td></tr><tr><td>Use it to</td><td>Get started in a notebook</td><td>Develop a code submission</td><td>Submit predictions computed on your own machine</td></tr></tbody></table>
 
 ### Files
 
@@ -157,7 +158,7 @@ An [embedding](https://en.wikipedia.org/wiki/Embedding_\(machine_learning\)) is 
 
 DINOv2 is a [vision transformer](https://en.wikipedia.org/wiki/Vision_transformer). It cuts the image into small patches of 14 × 14 pixels and turns each patch into a list of numbers, called a _token_. It also adds one extra token that belongs to no patch: the **CLS token** (for "classification"). Layer after layer, the CLS token gathers information from all the patches, so at the end it summarizes the whole image. Its final value, 384 numbers, is the embedding.
 
-Before embedding, each crop is prepared the same way:
+Before embedding, each crop is prepared in the same way:
 
 1. every pixel outside the cell mask is set to 0;
 2. the intensities are scaled to \[0, 1] with fixed limits (`intensity_limits.json`);
@@ -224,7 +225,7 @@ The U-Net quickstarter does the first, with the [competition's package](crunch-1
 * After the submission deadline, the **test** cells are scored once: code submissions are re-run on them, and for prediction submissions the test cells of the file are scored. The private leaderboards decide the final ranking.
 * **Only the run you select is evaluated on the test cells**, whether it comes from code or from predictions ([why a run, and not a submission?](https://docs.crunchdao.com/competitions/participate#why-a-run-and-not-a-submission)). One run counts for both leaderboards. [Select it](https://docs.crunchdao.com/competitions/participate#select) before the selection deadline; if you do not, your last successful run is used.
 * Selecting a run does not change the public leaderboards: they show your best scores, not those of the run you selected.
-* On each leaderboard, only scores better than the baseline are eligible for a prize: the U-Net quickstarter, with its default parameters. You can win a prize on both leaderboards.
+* On each leaderboard, only scores better than the baseline are eligible for a prize. The baseline is given by the U-Net quickstarter, with its default parameters. You can win a prize on both leaderboards.
 
 ## Python package
 
@@ -465,12 +466,12 @@ Notebook users write it in a Markdown cell of the notebook, as shown at the end 
 
 ## Methodology Suggestions
 
-* **Image-to-image networks**: [U-Nets](https://en.wikipedia.org/wiki/U-Net) and their variants are a strong start. Try deeper networks, attention, or more context around each cell.
+* **Image-to-image networks**: [U-Nets](https://en.wikipedia.org/wiki/U-Net) and their variants are a strong start. Try deeper networks or add attention.
 * **Losses beyond MSE**: a mean squared error blurs fine structures such as lipid droplets and mitochondria. Perceptual, adversarial or embedding-based losses can keep them sharp.
 * **Use the condition**: fatty acids, for example, change how much fat the cells store. Feed the condition to your model.
 * **Generative models**: diffusion models or GANs can produce realistic textures instead of blurry averages.
 * **Pretrained encoders**: DINOv2 or other vision models, fine-tuned or frozen, as feature extractors.
-* **Outside data and models**: allowed if they are public and cited (see [External Resources](./#external-resources)).
+* **Outside data and models**: allowed if they are cited in your method description (see [External Resources](./#external-resources)).
 
 ## Advanced
 
@@ -541,7 +542,7 @@ No. Every pixel outside the cell mask is set to 0 before any score is computed, 
 
 <summary>Can I use external data and pretrained models?</summary>
 
-Yes, if they are publicly available, you have the right to use them, and you cite them in your method description (see [External Resources](./#external-resources)).
+Yes, you have the right to use them. However, you have to cite them in your method description (see [External Resources](./#external-resources)).
 
 </details>
 
