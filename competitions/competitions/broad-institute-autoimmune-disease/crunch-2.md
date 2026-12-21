@@ -6,6 +6,7 @@ layout:
   cover:
     visible: true
     size: full
+    mask: none
   title:
     visible: true
   description:
@@ -21,6 +22,8 @@ layout:
   tags:
     visible: true
   actions:
+    visible: true
+  anchors:
     visible: true
 ---
 
@@ -77,7 +80,7 @@ Provided as an [AnnData object](https://anndata.readthedocs.io/en/latest/) store
 * **Individual**: `scRNA-Seq.obs["individual"]`
 * **Disease Status**: `scRNA-Seq.obs["status"]`
 
-<figure><img src="../../../.gitbook/assets/ScRNA-Seq obs (1).png" alt="scRNA-Seq Observations (scRNAseq.obs)"><figcaption></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/ScRNA-Seq obs.png" alt="scRNA-Seq Observations (scRNAseq.obs)"><figcaption></figcaption></figure>
 
 #### **Expression Data`scRNA-Seq.X`** — `log1p-normalized` counts
 

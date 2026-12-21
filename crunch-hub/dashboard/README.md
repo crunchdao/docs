@@ -51,5 +51,4 @@ You can find a directory of available crunches. We encourage users to explore a 
 
 If you are curious, you can also consult previous crunches that have already ended.
 
-<figure><img src="../../.gitbook/assets/Other Crunches (1).png" alt=""><figcaption><p>Currently open crunches</p></figcaption></figure>
-
+<figure><img src="../../.gitbook/assets/Other Crunches.png" alt=""><figcaption><p>Currently open crunches</p></figcaption></figure>

@@ -10,7 +10,7 @@ Modifications can only be done while in a [Submission Phase](../../other/glossar
 * [voting a referendum](referendums.md#voting)
 * [accepting an invitation](managing.md#team-invitations)
 
-## Creating your team&#x20;
+## Creating your team
 
 If you see a TEAMS tab in the navigation bar, that means that you can submit as a team.
 
@@ -44,6 +44,6 @@ The fields are the same as for creating a new team.
 
 If a team is looking for teammates, users who are looking for one can ask to join via the "Ask to join" button.
 
-<figure><img src="../../.gitbook/assets/Looking for Teammates.png" alt=""><figcaption></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Accepting a User - 1.png" alt=""><figcaption></figcaption></figure>
 
 The team receives an [Accepting a user](referendums.md#accepting-a-user) referendum, which the members must accept.

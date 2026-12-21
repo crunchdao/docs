@@ -66,7 +66,7 @@ Each extra stain costs imaging time, and only a few dyes can be imaged together 
 
 ### Crash course
 
-TBD.
+Available very soon.
 
 ## The Challenge
 
@@ -101,7 +101,7 @@ The cells grow in a [plate](https://en.wikipedia.org/wiki/Microplate): a tray of
 
 A well is named after its position: `r06c09` is the well in row 6, column 9. The microscope images each well as many tiles, which are stitched into one large image per channel.
 
-<figure><img src="../../../.gitbook/assets/plate-well.png" alt="A plate, one of its wells with its cells, and a field of view inside the well"><figcaption><p>From a plate to one of its wells, then to a small field of view inside that well.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/plate-well (1).png" alt="A plate, one of its wells with its cells, and a field of view inside the well"><figcaption><p>From a plate to one of its wells, then to a small field of view inside that well.</p></figcaption></figure>
 
 ## Evaluation
 

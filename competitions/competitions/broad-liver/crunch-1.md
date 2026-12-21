@@ -76,9 +76,9 @@ Each well is divided into three kinds of regions. Validation and test regions ar
 * **Validation**: the channels to predict are hidden. Validation cells make the **public leaderboard** during the competition.
 * **Test**: the channels to predict are hidden. Test cells make the **private leaderboard**, which decides the final ranking.
 
-<figure><img src="../../../.gitbook/assets/regions.png" alt="The regions of one well: training, a validation column and a test column, with every cell at its center and the cells left out in gray"><figcaption><p>The regions of one well, with every cell at its center. The gray cells are left out, most of them beyond the dashed circle.</p></figcaption></figure>
+<figure><img src="../../../.gitbook/assets/regions (1).png" alt="The regions of one well: training, a validation column and a test column, with every cell at its center and the cells left out in gray"><figcaption><p>The regions of one well, with every cell at its center. The gray cells are left out, most of them beyond the dashed circle.</p></figcaption></figure>
 
-Cells that cross the border between two regions were removed, so every cell lies entirely in one region. The crop of a training cell near a column can still overlap a hidden region: the hidden channels are set to **0** there, and on every pixel of a cell to predict. A `visible` mask tells you which pixels are released.
+Cells that cross the border between two regions were removed, so every cell lies entirely in one region. The crop of a training cell near a column can still overlap a hidden region: the hidden channels are set to **0** there, and on every pixel of a cell to predict. A `visible` mask tells you which pixels are released. The training cell itself is always fully released. The removed cells were erased from the images too: all their channels are 0 and `visible` is `False`, so they can leave a black patch in the crop of a neighbor.
 
 ### Dataset sizes
 
@@ -526,7 +526,7 @@ Yes, as separate submissions. Only the one you select is evaluated on the test c
 
 <summary>Why do training targets contain zeros?</summary>
 
-A training cell near a validation or test region has part of its crop inside that region, or over a cell to predict, where the hidden channels are not released. Those pixels are set to 0 and marked `False` in `visible`. Leave them out of your loss.
+A training cell near a validation or test region has part of its crop inside that region, or over a cell to predict, where the hidden channels are not released. Those pixels are set to 0 and marked `False` in `visible`. So are the pixels of the cells removed at the border of a region, in all their channels. Leave them out of your loss.
 
 </details>
 

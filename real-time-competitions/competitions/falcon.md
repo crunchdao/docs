@@ -33,7 +33,7 @@ The game runs on live data, the feed will be available from Sunday 22:00 UTC to 
 
 ### Expected Interruptions of the Data Feeds
 
-Each day, around 21:00 UTC, there is a window lasting 5–30 minutes during which data may be delayed, unavailable or the market might behave different than during other times in the day. This is caused by the underlying data streams going into a rollover/maintenance period. Your model should be prepared to handle this change in the underlying data gracefully to not loose wealth!&#x20;
+Each day, around 21:00 UTC, there is a window lasting 5–30 minutes during which data may be delayed, unavailable or the market might behave different than during other times in the day. This is caused by the underlying data streams going into a rollover/maintenance period. Your model should be prepared to handle this change in the underlying data gracefully to not loose wealth!
 
 ### Unexpected interruptions of the Data Feeds
 
@@ -62,7 +62,7 @@ As the game relies on real-time data occasional outages may occur. During these 
 * The pot is then distributed **proportionally** based on these likelihood scores.
 * More accurate predictions earn a **larger share** of the pot.
 * Player wealth will never go below 0.
-* Players can skip predictions. Doing so means they cannot lose or gain wealth, as they are not participating in prize distribution.&#x20;
+* Players can skip predictions. Doing so means they cannot lose or gain wealth, as they are not participating in prize distribution.
 
 ### Payouts
 
@@ -139,7 +139,7 @@ A **mixture density**, such as the gaussian mixture $$\sum_{i=1}^{K} w_i \mathca
 
 The informal meaning of probabilistic forecast is a mixture of parametric univariate density functions where each is taken from a standard family (such as exponential, or gaussian).
 
-<figure><img src="../../.gitbook/assets/image (7).png" alt=""><figcaption><p>A mixture of gaussian densities conspire to match a fat-tailed distribution.</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/image (6).png" alt=""><figcaption><p>A mixture of gaussian densities conspire to match a fat-tailed distribution.</p></figcaption></figure>
 
 ### Engineering Definition
 

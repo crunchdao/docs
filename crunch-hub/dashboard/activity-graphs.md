@@ -20,9 +20,9 @@ The civilian activities are:
 * When you tweet or retweet about our [Twitter Account](https://x.com/crunch_fdn) **(soon)**
 * When you post about our [LinkedIn Page](https://www.linkedin.com/company/crunchdao/) **(soon)**
 
-<figure><img src="../../.gitbook/assets/Contributions - 1 (1).png" alt=""><figcaption><p>Daily contributions</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Contributions - 1.png" alt=""><figcaption><p>Daily contributions</p></figcaption></figure>
 
-<figure><img src="../../.gitbook/assets/Contributions - 2 (1).png" alt=""><figcaption><p>Weekly contributions</p></figcaption></figure>
+<figure><img src="../../.gitbook/assets/Contributions - 2.png" alt=""><figcaption><p>Weekly contributions</p></figcaption></figure>
 
 {% hint style="info" %}
 You must first [connect your social accounts](https://hub.crunchdao.com/account#connections) so the system can identify you.
