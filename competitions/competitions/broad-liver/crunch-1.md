@@ -471,7 +471,7 @@ Notebook users write it in a Markdown cell of the notebook, as shown at the end 
 * **Use the condition**: fatty acids, for example, change how much fat the cells store. Feed the condition to your model.
 * **Generative models**: diffusion models or GANs can produce realistic textures instead of blurry averages.
 * **Pretrained encoders**: DINOv2 or other vision models, fine-tuned or frozen, as feature extractors.
-* **Outside data and models**: allowed if they are cited in your method description (see [External Resources](./#external-resources)).
+* **Outside data and models**: allowed if they are disclosed in your method description (see [External Resources](./#external-resources)).
 
 ## Advanced
 
@@ -542,7 +542,7 @@ No. Every pixel outside the cell mask is set to 0 before any score is computed, 
 
 <summary>Can I use external data and pretrained models?</summary>
 
-Yes, you have the right to use them. However, you have to cite them in your method description (see [External Resources](./#external-resources)).
+Yes, if you have the right to use them. However, you have to disclose them in your method description (see [External Resources](./#external-resources)).
 
 </details>
 

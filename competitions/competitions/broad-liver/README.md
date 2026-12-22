@@ -137,11 +137,11 @@ Each Part page describes its leaderboards.
 
 ## External Resources
 
-You may use external resources, such as other imaging datasets, gene ontologies, or pretrained models and embeddings, if you have the right to use them, and you cite each of them with its source in your method description. A submission that uses a dataset or a model without citing it is not eligible for a prize.
+You may use external resources, such as other imaging datasets, gene ontologies, or pretrained models and embeddings, public or unpublished, if you have the right to use them. Disclose each of them in your method description: cite the source of a public resource, and describe an unpublished one (what it is, where it comes from and how you used it), without having to publish it. A submission that uses a resource it does not disclose is not eligible for a prize (section 5.1 of the [competition rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules)).
 
 Open-source code must meet the license conditions of the [competition rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules) (section 5.3).
 
-Until the Schmidt Center has published its research paper on the competition, do not share or publish your code, methods or results anywhere: not on the forum, nor in a paper, a preprint, a public repository, a blog or on social media (section 5.8 of the [competition rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules)).
+You are not allowed to share or publish your code, methods or results before the Schmidt Center has published its research paper on the competition (section 5.8 of the [competition rules](https://hub.crunchdao.com/competitions/broad-liver-1/rules)).
 
 When in doubt about a dataset or a model, ask on the [forum](https://forum.crunchdao.com/) or [Discord](https://discord.crunchdao.com/) before using it.
 
