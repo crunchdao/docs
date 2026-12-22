@@ -66,7 +66,13 @@ Each extra stain costs imaging time, and only a few dyes can be imaged together 
 
 ### Crash course
 
-Available very soon.
+Scientists of the Broad Institute present the competition in ten videos: an introduction, then three lectures on the biology, the technology and the data. [The full playlist is on YouTube.](https://www.youtube.com/playlist?list=PLKocS2ay-K3w)
+
+{% embed url="https://www.youtube.com/playlist?list=PLKocS2ay-K3w" %}
+
+* **Lecture 1, Biology**: [Part A](https://www.youtube.com/watch?v=JUdSkTOQX9M\&list=PLKocS2ay-K3w), [Part B](https://www.youtube.com/watch?v=Csdai5CRbhM\&list=PLKocS2ay-K3w), [Part C](https://www.youtube.com/watch?v=-dAjVs7cqXU\&list=PLKocS2ay-K3w)
+* **Lecture 2, Tech**: [Part A](https://www.youtube.com/watch?v=m4US1gHodZs\&list=PLKocS2ay-K3w), [Part B](https://www.youtube.com/watch?v=wNxEdWHVFU0\&list=PLKocS2ay-K3w), [Part C](https://www.youtube.com/watch?v=ytI3pR8FEx8\&list=PLKocS2ay-K3w)
+* **Lecture 3, Data**: [Part A](https://www.youtube.com/watch?v=kpc0xiZwr5E\&list=PLKocS2ay-K3w), [Part B](https://www.youtube.com/watch?v=Mp7VurndPfk\&list=PLKocS2ay-K3w), [Part C](https://www.youtube.com/watch?v=-C2Mci7yuks\&list=PLKocS2ay-K3w)
 
 ## The Challenge
 
