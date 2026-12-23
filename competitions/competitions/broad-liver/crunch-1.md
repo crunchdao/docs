@@ -53,6 +53,8 @@ After the submission deadline of Part 1, you can keep submitting until the end o
 
 ### Cells and crops
 
+The wells were imaged with a Phenix spinning-disk confocal microscope (20× objective, NA 1.0). Every channel is a **single focal plane**, not a projection of several planes. The fields of view were then stitched into one image per well with [ASHLAR](https://github.com/labsyspharm/ashlar) v1.20.0, aligned on the Hoechst channel, with a flat-field correction and no background subtraction.
+
 Software finds every cell and its nucleus in the well images: this is called segmentation[^3]. Each cell is then a **crop of 256 × 256 pixels, 76** [**µm**](#user-content-fn-4)[^4] **wide, centered on the cell**. A crop holds:
 
 * the channels and the brightfield image, as raw intensity counts[^5], padded with zeros past the edge of the well image;
