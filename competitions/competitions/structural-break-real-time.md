@@ -33,7 +33,7 @@ This edition mirrors a realistic monitoring scenario: you watch a stream of data
 * Start Date: May 6th, 2026 at 4:00 p.m. UTC
 * Quota Refresh: every Wednesday at 4:00 p.m. UTC
 * ~~Submission Deadline: September 17th, 2026 at 4:00 p.m. UTC~~
-* Submission Deadline: October 1st, 2026 at 4:00 p.m. UTC (Thursday)[^1]
+* Submission Deadline: October 1st, 2026 at 4:00 p.m. UTC (Thursday)
 * Selection Deadline: October 3rd, 2026 at 4:00 p.m. UTC ([What's that?](../participate/#select))
 * Final Evaluation: End of October, 2026
 * Winners Announcement: [During the ADIA Lab 2026 Symposium](https://www.adialab.ae/symposium-2026) (26–28 October)
@@ -111,7 +111,7 @@ The dataset is divided into multiple parts:
 | Public test set               | Cloud         | 10,000           |
 | Private test set              | Cloud         | 10,000           |
 
-[True values](#user-content-fn-2)[^2] are only available for the training set (both locally and in the cloud) and the reduced test set (only locally).
+[True values](#user-content-fn-1)[^1] are only available for the training set (both locally and in the cloud) and the reduced test set (only locally).
 
 ## Scoring
 
@@ -204,7 +204,7 @@ Your solution must include two functions:
 
 The execution time of your solution should not exceed the platform's time limits: **15 hours per week**.
 
-Your solution must be deterministic: when [**re-run on 10% of the data**](#user-content-fn-3)[^3], the predicted values should be the same (within a **tolerance of 1e-8**).
+Your solution must be deterministic: when [**re-run on 10% of the data**](#user-content-fn-2)[^2], the predicted values should be the same (within a **tolerance of 1e-8**).
 
 #### Pre-trained models
 
@@ -247,7 +247,7 @@ Incremental approaches, which are maintaining a compact running state and updati
 
 Infering so many points can be slow. That is why we offer a parallel approach, but **only at the time series level**. Your model **must still process each point separately**.
 
-Depending on your model's capacity, the dataset will be split into n equal parts. Your model will start n times **in different processes** [(not threads)](#user-content-fn-4)[^4], and each process will receive and fully process one part.
+Depending on your model's capacity, the dataset will be split into n equal parts. Your model will start n times **in different processes** [(not threads)](#user-content-fn-3)[^3], and each process will receive and fully process one part.
 
 #### How to use it
 
@@ -395,10 +395,15 @@ The following are already known to not be allowed:
 
 </details>
 
-[^1]: Sept. 30 will be the last quota refresh.
+## Peer Resources
 
-[^2]: Also known as Y train/test.
+Some participants created resources for others to enjoy:
 
-[^3]: Only applies to inference, not training.
+* [okay-dylan](https://hub.crunchdao.com/users/10732) created a learning guide based on his model, which includes questions to help you learn: [https://realtimebreak.netlify.app/](https://realtimebreak.netlify.app/)
+* (did you made something too? tell us on [Discord](https://discord.crunchdao.com) and we will add it here!)
 
-[^4]: This means that memory is not shared. Your running model cannot communicate with other running models.
+[^1]: Also known as Y train/test.
+
+[^2]: Only applies to inference, not training.
+
+[^3]: This means that memory is not shared. Your running model cannot communicate with other running models.
